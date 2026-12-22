@@ -1,0 +1,2197 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9fd">
+  <meta name="description" content="ค่อย ๆ เรียนรู้จำนวนเชิงซ้อน พร้อมตัวอย่าง แบบฝึกหัด และมินิเกมที่มีเฉลยวิธีคิด">
+  <title>MathBloom — คณิตเข้าใจง่าย ฝึกได้ทุกวัน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #493548;
+      --muted: #806d80;
+      --paper: #fff9fd;
+      --card: #fff;
+      --green: #a83e75;
+      --line: #efd9e7;
+      --section-bg: #fff0f7;
+      --soft-surface: #fbeaf3;
+      --practice-bg: #f6e5f1;
+      --button-bg: #b14b7a;
+      --button-hover: #923961;
+      --button-text: #fff;
+      --button-border: #d3a64f;
+      --card-shadow: rgba(106,54,91,.12);
+      --feedback-bg: #1d383d;
+      --feedback-ink: #b8edda;
+      --error-bg: #422927;
+      --error-ink: #ffc0b4;
+      --panel-start: #fff;
+      --panel-end: #f8eaf4;
+      --panel-glow: rgba(255,255,255,.85);
+      --texture-overlay: rgba(255,249,253,.85);
+      --frame: #d3a64f;
+      --frame-glow: rgba(211,166,79,.45);
+      --radius: 18px;
+      font-family: "Playpen Sans Thai", system-ui, "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f9eaf4;
+      --muted: #d3b9ca;
+      --paper: #241423;
+      --card: #39253a;
+      --green: #f4a8d1;
+      --line: #62445f;
+      --section-bg: #2d1c2f;
+      --soft-surface: #49354b;
+      --practice-bg: #2b1d30;
+      --button-bg: #50354f;
+      --button-hover: #684365;
+      --button-text: #ffe9f5;
+      --button-border: #e1b45f;
+      --card-shadow: rgba(0,0,0,.3);
+      --feedback-bg: #244139;
+      --feedback-ink: #b8edda;
+      --error-bg: #512e36;
+      --error-ink: #ffc0c8;
+      --panel-start: #3a263b;
+      --panel-end: #241624;
+      --panel-glow: rgba(255,220,242,.07);
+      --texture-overlay: rgba(36,20,35,.85);
+      --frame: #e1b45f;
+      --frame-glow: rgba(225,180,95,.48);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--texture-overlay), var(--texture-overlay)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%239b9d9f'/%3E%3Crect x='14' y='15' width='36' height='36' rx='5' fill='%23747779'/%3E%3Crect x='14' y='13' width='35' height='35' rx='5' fill='%23b9bbbd' stroke='%23747779' stroke-width='1'/%3E%3Crect x='17' y='16' width='30' height='30' rx='3' fill='%23888a8c' stroke='%23d1d3d5' stroke-width='2'/%3E%3Crect x='21' y='20' width='22' height='22' rx='2' fill='%23999b9d' stroke='%236d6f71' stroke-width='2'/%3E%3C/svg%3E");
+      background-size: auto, 64px 64px;
+      background-repeat: repeat, repeat;
+      background-attachment: fixed, fixed;
+      color: var(--ink);
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .wrap { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
+    .corner-panel {
+      position: relative;
+      border: 1px solid var(--line);
+      background-image:
+        radial-gradient(ellipse at 50% 18%, var(--panel-glow), transparent 58%),
+        linear-gradient(145deg, var(--panel-start), var(--panel-end));
+    }
+
+    .topbar {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; letter-spacing: -.6px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--button-border);
+      border-radius: 14px;
+      background: var(--button-bg);
+      color: var(--button-text);
+    }
+    .brand-mark-glyph { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; font-size: 26px; line-height: 1; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .nav > a, .nav > button { white-space: nowrap; }
+    .nav a:hover { color: var(--green); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--button-border);
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 16px 23px;
+      font-size: 17px;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { background: var(--button-hover); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 25px; cursor: pointer; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--button-border);
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .theme-icon { font-size: 16px; }
+    .language-toggle {
+      padding: 9px 12px;
+      border: 1px solid var(--button-border);
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle:hover, .language-toggle:hover {
+      background: var(--button-hover);
+      color: var(--button-text);
+    }
+
+    .hero {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 34px;
+      margin-bottom: 34px;
+      padding: 36px 30px;
+      overflow: hidden;
+      border-radius: 24px;
+      text-align: center;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 15px; font-weight: 750; letter-spacing: .1px; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 { max-width: none; margin: 14px auto; font-size: clamp(40px, 5.3vw, 64px); line-height: 1.22; letter-spacing: -1.2px; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 760px; margin: 0 auto 24px; color: var(--muted); font-size: 18px; line-height: 1.8; }
+    .section { padding: 75px 0; }
+    .courses { padding-top: 48px; background: transparent; }
+    .course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .course-card { display: flex; min-height: 255px; flex-direction: column; padding: 23px; border-radius: var(--radius); color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+    .course-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px var(--card-shadow); }
+    .course-top { display: flex; align-items: center; justify-content: flex-start; }
+    .level { padding: 7px 11px; border-radius: 999px; background: var(--soft-surface); color: var(--muted); font-size: 14px; }
+    .course-card h3 { margin: 23px 0 10px; font-size: 23px; }
+    .course-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .course-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 24px; color: var(--muted); font-size: 14px; }
+    .course-action { color: var(--green); font-weight: 800; }
+
+    .minigame { background: transparent; }
+    .minigame-intro { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+    .minigame-intro .eyebrow { display: flex; justify-content: center; }
+    .minigame-intro h2 { margin: 10px 0; font-size: clamp(30px, 4vw, 42px); }
+    .minigame-intro p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .match-join { max-width: 620px; margin: 0 auto; padding: 28px; border-radius: 24px; text-align: center; }
+    .match-join h3 { margin: 0 0 8px; font-size: 24px; }
+    .match-join p { color: var(--muted); line-height: 1.7; }
+    .match-join-form { margin-top: 20px; text-align: left; }
+    .match-join-form label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .match-join-controls { display: flex; gap: 10px; }
+    .match-join-controls input { min-width: 0; flex: 1; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
+    .match-join-controls input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+    .match-join-error { margin: 9px 0 0; color: var(--green); font-weight: 700; }
+    .match-join-error[hidden], .minigame-shell[hidden] { display: none; }
+    .minigame-shell { display: grid; grid-template-columns: .75fr 1.25fr; gap: 24px; padding: 28px; border-radius: 24px; }
+    .minigame-controls { padding: 20px; border-radius: 18px; background: var(--soft-surface); }
+    .minigame-controls h3, .match-column h3 { margin: 0 0 13px; font-size: 19px; }
+    .match-player { margin: 0 0 18px; color: var(--muted); }
+    .match-player strong { color: var(--green); }
+    .match-topic-list { display: grid; gap: 9px; }
+    .match-topic-button {
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .match-topic-button[aria-pressed="true"] { border-color: var(--button-border); background: var(--button-bg); color: var(--button-text); }
+    .match-topic-button:hover:not([aria-pressed="true"]):not(:disabled) { border-color: var(--green); color: var(--green); }
+    .match-topic-button:disabled { cursor: default; opacity: 1; }
+    .match-topic-status { display: inline-block; margin-left: 6px; color: var(--green); font-size: 13px; font-weight: 800; }
+    .match-topic-status[hidden] { display: none; }
+    .match-score-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; color: var(--muted); font-size: 15px; }
+    .match-score { color: var(--green); font-weight: 800; }
+    .match-progress { height: 8px; margin: 9px 0 15px; overflow: hidden; border-radius: 99px; background: var(--card); }
+    .match-progress-bar { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .match-status { min-height: 48px; margin: 0 0 15px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .match-board { display: grid; grid-template-columns: 1fr; gap: 16px; align-content: start; }
+    .match-question-panel[hidden] { display: none; }
+    .match-question-count { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+    .match-question-prompt { margin: 0 0 20px; font-size: clamp(20px, 3vw, 26px); line-height: 1.65; white-space: pre-line; }
+    .match-card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .match-column h3 { text-align: center; }
+    .match-card {
+      display: grid;
+      min-height: 72px;
+      width: 100%;
+      place-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+      cursor: pointer;
+      transition: border-color .16s ease, transform .16s ease, background .16s ease;
+    }
+    .match-card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--green); }
+    .match-card.correct { border-color: #9dc47b; background: var(--feedback-bg); color: var(--feedback-ink); cursor: default; }
+    .match-card.incorrect { border-color: #e7a59a; background: var(--error-bg); color: var(--error-ink); }
+    .match-explanation { margin: 0 0 15px; padding: 12px; border-radius: 12px; background: var(--soft-surface); color: var(--ink); font-size: 14px; line-height: 1.7; }
+    .match-explanation[hidden] { display: none; }
+    .match-explanation strong { display: block; margin-bottom: 4px; color: var(--green); }
+    .match-complete { grid-column: 1 / -1; padding: 24px; border-radius: 16px; background: var(--feedback-bg); color: var(--feedback-ink); text-align: center; }
+    .match-complete[hidden] { display: none; }
+    .match-complete h3 { margin: 0 0 6px; font-size: 24px; }
+    .match-complete p { margin: 0; }
+    .match-complete .match-complete-score { margin-bottom: 12px; font-size: 20px; font-weight: 800; }
+    .match-complete-summary { display: grid; gap: 9px; text-align: left; }
+    .match-complete-summary[hidden], .match-complete-next[hidden] { display: none; }
+    .match-study-link { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .match-next { margin-top: 16px; }
+    .match-next:disabled { cursor: not-allowed; opacity: .55; }
+
+    .lesson { max-width: 1080px; padding-top: 54px; }
+    .lesson[hidden], .practice[hidden] { display: none; }
+    .lesson-intro { margin-bottom: 24px; }
+    .lesson-intro .eyebrow { display: flex; justify-content: center; }
+    .lesson-intro h2 { margin: 10px 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.3; }
+    .lesson-intro p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .lesson-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 30px; }
+    .lesson-toc a {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--soft-surface);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .lesson-toc a:hover { transform: translateY(-1px); border-color: var(--green); background: var(--card); color: var(--green); }
+    .lesson-content-toggle { display: flex; width: fit-content; margin: -12px auto 12px; padding: 10px 14px; font-size: 15px; }
+    .lesson-content[hidden] { display: none; }
+    .lesson-section { margin: 18px 0; padding: 24px; border-radius: 8px; scroll-margin-top: 24px; }
+    .lesson-section h3 { margin: 0 0 12px; font-size: 24px; }
+    .lesson-section p, .lesson-section li { color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .lesson-section p { margin: 10px 0; }
+    .lesson-section ul, .lesson-section ol { margin: 10px 0; padding-left: 25px; }
+    .lesson-formula { display: block; margin: 13px 0; padding: 12px 15px; border-radius: 6px; background: var(--soft-surface); color: var(--green); font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+    .lesson-example { margin-top: 14px; padding: 15px 17px; border-left: 3px solid var(--green); background: var(--soft-surface); }
+    .lesson-example strong { display: block; margin-bottom: 5px; }
+    .lesson-example p { margin: 4px 0; }
+    .lesson-note { color: var(--ink) !important; }
+    .lesson-actions { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+    .practice { padding-top: 0; }
+    .practice-card { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 35px; padding: 37px 42px; border-radius: 22px; background-color: var(--practice-bg); color: var(--ink); }
+    .practice-card-empty { grid-template-columns: 1fr; }
+    .practice-card-empty > div:first-child { max-width: 620px; margin: 0 auto; text-align: center; }
+    .practice-card h2 { margin: 10px 0 14px; font-size: 36px; letter-spacing: -.5px; }
+    .practice-card p { max-width: 480px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .quiz { padding: 22px; background-color: transparent; color: var(--ink); }
+    .quiz-prompt[hidden], .quiz-active[hidden] { display: none; }
+    .quiz-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .quiz-label, .quiz-score { color: var(--green); font-size: 15px; font-weight: 750; }
+    .quiz-score { color: var(--muted); }
+    .quiz-count { color: var(--muted); font-size: 15px; }
+    .quiz-progress { height: 6px; margin: 12px 0 20px; overflow: hidden; border-radius: 99px; background: var(--soft-surface); }
+    .quiz-progress-bar { width: 10%; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .quiz-question { margin: 0 0 18px; font-size: 22px; line-height: 1.65; font-weight: 750; }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .answer {
+      min-height: 52px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .answer:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+    .answer:disabled { cursor: default; }
+    .answer.correct { border-color: #9dc47b; background: var(--feedback-bg); color: var(--feedback-ink); }
+    .answer.incorrect { border-color: #e7a59a; background: var(--error-bg); color: var(--error-ink); }
+    .quiz-feedback { margin: 16px 0 0; padding: 14px; border-radius: 8px; font-size: 16px; line-height: 1.8; }
+    .quiz-feedback[hidden], .quiz-next[hidden], .quiz-result[hidden] { display: none; }
+    .quiz-feedback.correct { background: var(--feedback-bg); color: var(--feedback-ink); }
+    .quiz-feedback.incorrect { background: var(--error-bg); color: var(--error-ink); }
+    .quiz-next { margin-top: 14px; padding: 11px 16px; }
+    .quiz-result { text-align: center; }
+    .quiz-result h3 { margin: 8px 0; font-size: 30px; }
+    .quiz-result p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .quiz-result-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .quiz-secondary { padding: 12px 17px; border: 1px solid var(--line); border-radius: 999px; color: var(--green); font-size: 16px; font-weight: 700; }
+
+    @media (max-width: 1000px) {
+      .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute;
+        z-index: 5;
+        top: 69px;
+        right: 0;
+        left: 0;
+        display: none;
+        width: auto;
+        align-items: stretch;
+        padding: 18px 24px 23px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .nav.open { display: flex; flex-direction: column; gap: 19px; }
+      .hero { min-height: 0; margin-top: 18px; margin-bottom: 28px; padding: 36px 22px; }
+      h1 { max-width: 520px; }
+      .section { padding: 58px 0; }
+      .course-grid { grid-template-columns: 1fr; }
+      .course-card { min-height: 0; }
+      .match-join { padding: 22px 18px; }
+      .match-join-controls { flex-direction: column; }
+      .minigame-shell { grid-template-columns: 1fr; padding: 18px; }
+      .minigame-controls { padding: 17px; }
+      .match-board { gap: 10px; }
+      .match-card-list { grid-template-columns: 1fr; }
+      .match-card { min-height: 66px; padding: 9px; font-size: 15px; }
+      .lesson { padding-top: 36px; }
+      .lesson-section { padding: 19px; }
+      .lesson-toc { grid-template-columns: 1fr; gap: 10px; }
+      .practice { padding-top: 0; }
+      .practice-card { grid-template-columns: 1fr; gap: 25px; padding: 27px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="MathBloom หน้าแรก">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-glyph">𖦹</span>
+      </span>
+      <span>MathBloom</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="#courses">คอร์สเรียน</a>
+      <a href="#minigame">มินิเกม</a>
+      <a href="#practice">แบบฝึกหัด</a>
+      <button class="theme-toggle" type="button" aria-label="เปิดโหมดมืด" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">โหมดมืด</span>
+      </button>
+      <button class="language-toggle" type="button" aria-label="Switch to English">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero corner-panel" aria-labelledby="hero-title">
+      <h1 id="hero-title">คณิตไม่ยากอย่างที่คิด <span>ค่อย ๆ เก่งขึ้นได้ทุกวัน</span></h1>
+      <p class="hero-copy">มาเรียนรู้ทีละเรื่อง ลองคิดไปพร้อมกัน แล้วจะเห็นว่าคณิตศาสตร์เข้าใจได้กว่าที่คิด</p>
+      <a class="button" href="?lesson=complex#lesson">เริ่มเรียนจำนวนเชิงซ้อน <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="wrap section lesson" id="lesson" aria-labelledby="lesson-title" hidden>
+      <header class="lesson-intro">
+        <div class="eyebrow">《 พีชคณิต · จำนวนเชิงซ้อน 》</div>
+        <h2 id="lesson-title">มาทำความเข้าใจจำนวนเชิงซ้อนไปด้วยกัน</h2>
+        <p>เริ่มจากพื้นฐาน แล้วค่อย ๆ ไปต่อทั้งการคำนวณ รูปเชิงขั้ว และการหาราก มีตัวอย่างให้ดูทีละขั้น พร้อมแบบฝึกให้ลองทำเอง</p>
+      </header>
+
+      <nav class="lesson-toc" aria-label="สารบัญบทเรียน">
+        <a href="#lesson-meaning">1. รู้จักจำนวนเชิงซ้อน</a>
+        <a href="#lesson-algebra">2. คำนวณ สังยุค และโมดูลัส</a>
+        <a href="#lesson-polar">3. ระนาบเชิงซ้อนและรูปเชิงขั้ว</a>
+        <a href="#lesson-roots">4. รากและสมการพหุนาม</a>
+      </nav>
+      <button class="button lesson-content-toggle" type="button" aria-controls="lesson-content" aria-expanded="true">ซ่อนเนื้อหาบทเรียน</button>
+
+      <div class="lesson-content" id="lesson-content">
+      <article class="lesson-section corner-panel" id="lesson-meaning">
+        <h3>1. รู้จักจำนวนเชิงซ้อน</h3>
+        <p>จำนวนเชิงซ้อนเขียนในรูป <strong>z = a + bi</strong> โดย a และ b เป็นจำนวนจริง ส่วน i คือหน่วยจินตภาพ ซึ่งมีสมบัติว่า i² = -1</p>
+        <span class="lesson-formula">Re(z) = a &nbsp; และ &nbsp; Im(z) = b</span>
+        <p>Re(z) คือ <strong>ส่วนจริง</strong> ส่วน Im(z) คือ <strong>ส่วนจินตภาพ</strong> จำไว้ว่าค่า Im(z) คือ b ไม่ใช่ทั้งพจน์ bi</p>
+        <div class="lesson-example">
+          <strong>ลองดูตัวอย่าง</strong>
+          <p>ถ้า z = -3 + 4i จะได้ Re(z) = -3 และ Im(z) = 4</p>
+          <p>บนระนาบเชิงซ้อน z นี้แทนจุด (-3, 4) โดยแกนนอนคือส่วนจริง และแกนตั้งคือส่วนจินตภาพ</p>
+        </div>
+        <p class="lesson-note"><strong>จำง่าย ๆ:</strong> ถ้า b = 0 จำนวนนี้เป็นจำนวนจริง เช่น 5 = 5 + 0i แต่ถ้า a = 0 จะเป็นจำนวนจินตภาพล้วน เช่น -2i</p>
+        <p>จำนวนเชิงซ้อนสองจำนวนจะเท่ากันเมื่อส่วนจริงเท่ากัน และส่วนจินตภาพก็เท่ากันด้วย</p>
+        <span class="lesson-formula">a + bi = c + di &nbsp; ก็ต่อเมื่อ &nbsp; a = c และ b = d</span>
+        <div class="lesson-example">
+          <strong>ลองหา x และ y</strong>
+          <p>(2x - 1) + (y + 3)i = 5 - 2i</p>
+          <p>เทียบส่วนจริงก่อน: 2x - 1 = 5 จึงได้ x = 3</p>
+          <p>จากนั้นเทียบสัมประสิทธิ์ของ i: y + 3 = -2 จึงได้ y = -5</p>
+          <p>คำตอบคือ x = 3 และ y = -5</p>
+        </div>
+        <p>เพราะ i² = -1 กำลังของ i จึงวนกลับมาซ้ำทุก ๆ 4 ขั้น</p>
+        <span class="lesson-formula">i⁰ = 1, &nbsp; i¹ = i, &nbsp; i² = -1, &nbsp; i³ = -i, &nbsp; i⁴ = 1</span>
+        <p>ถ้า n เป็นจำนวนเต็มไม่ลบ ลองหาร n ด้วย 4 แล้วดูเศษ r คำตอบจะตรงกับ iʳ ในวงจรด้านบน</p>
+        <div class="lesson-example">
+          <strong>ลองหา i²³</strong>
+          <p>23 = 4 × 5 + 3 เหลือเศษ 3 ดังนั้น i²³ = i³ = -i</p>
+        </div>
+      </article>
+
+      <article class="lesson-section corner-panel" id="lesson-algebra">
+        <h3>2. คำนวณ สังยุค และโมดูลัส</h3>
+        <p><strong>บวกและลบ:</strong> นำส่วนจริงมาคิดด้วยกัน แล้วรวมพจน์ที่มี i เข้าด้วยกัน</p>
+        <span class="lesson-formula">(a + bi) ± (c + di) = (a ± c) + (b ± d)i</span>
+        <div class="lesson-example">
+          <strong>ลองบวกดู</strong>
+          <p>(3 - 2i) + (1 + 5i) = (3 + 1) + (-2 + 5)i = 4 + 3i</p>
+        </div>
+        <div class="lesson-example">
+          <strong>ลองลบดู</strong>
+          <p>(5 + 2i) - (1 - 3i) = (5 - 1) + [2 - (-3)]i = 4 + 5i</p>
+        </div>
+        <p><strong>คูณ:</strong> กระจายพจน์เหมือนตอนคูณพหุนาม แล้วแทน i² ด้วย -1</p>
+        <span class="lesson-formula">(a + bi)(c + di) = (ac - bd) + (ad + bc)i</span>
+        <div class="lesson-example">
+          <strong>ลองคูณดู</strong>
+          <p>(2 + i)(3 - 2i) = 6 - 4i + 3i - 2i²</p>
+          <p>= 6 - i + 2 = 8 - i</p>
+        </div>
+        <p><strong>หาร:</strong> คูณทั้งเศษและส่วนด้วยสังยุคของตัวส่วน วิธีนี้จะช่วยให้ตัวส่วนกลายเป็นจำนวนจริง</p>
+        <span class="lesson-formula">(a + bi) / (c + di) = ((a + bi)(c - di)) / (c² + d²), เมื่อ c + di ≠ 0</span>
+        <div class="lesson-example">
+          <strong>ลองหารดู</strong>
+          <p>(4 + 2i) / (1 - i) คูณเศษและส่วนด้วย 1 + i</p>
+          <p>เศษ = (4 + 2i)(1 + i) = 2 + 6i และส่วน = (1 - i)(1 + i) = 2</p>
+          <p>จึงได้ (2 + 6i) / 2 = 1 + 3i</p>
+        </div>
+        <p>สังยุคของ z = a + bi เขียนเป็น z̄ = a - bi แค่เปลี่ยนเครื่องหมายหน้าพจน์ i เท่านั้น</p>
+        <p>ลองดูสมบัติเหล่านี้ จะเห็นว่าสังยุคช่วยแยกส่วนจริงและส่วนจินตภาพได้:</p>
+        <span class="lesson-formula">z + z̄ = 2a<br>z - z̄ = 2bi<br>z · z̄ = a² + b² = |z|²</span>
+        <p><strong>โมดูลัส</strong> |z| คือระยะจากจุด z ไปยังจุดกำเนิดบนระนาบเชิงซ้อน</p>
+        <span class="lesson-formula">|z| = √(a² + b²)</span>
+        <div class="lesson-example">
+          <strong>ลองหาโมดูลัสและสังยุค เมื่อ z = -5 + 12i</strong>
+          <p>สังยุคของ z คือ z̄ = -5 - 12i</p>
+          <p>|z| = √((-5)² + 12²) = √169 = 13</p>
+        </div>
+      </article>
+
+      <article class="lesson-section corner-panel" id="lesson-polar">
+        <h3>3. ระนาบเชิงซ้อนและรูปเชิงขั้ว</h3>
+        <p>เรามอง z = a + bi เป็นจุด (a, b) บนระนาบได้ หรือจะเขียนเป็นระยะ r จากจุดกำเนิดกับมุม θ ที่วัดจากแกนจริงบวกก็ได้</p>
+        <p><strong>เวลาวาดบนระนาบเชิงซ้อน:</strong> ให้แกนนอนแทน Re(z) = a และแกนตั้งแทน Im(z) = b แล้วทำเครื่องหมายที่ (a, b) เช่น z = -1 + √3i จะอยู่ซ้าย 1 หน่วยและสูงขึ้น √3 หน่วย ในจตุภาคที่ 2</p>
+        <span class="lesson-formula">z = r(cos θ + i sin θ) = r cis θ</span>
+        <ul>
+          <li>r = |z| = √(a² + b²)</li>
+          <li>cos θ = a/r และ sin θ = b/r</li>
+          <li>เลือก θ ให้ตรงกับจตุภาคของจุด (a, b) อย่าดูจาก arctan เพียงอย่างเดียว</li>
+        </ul>
+        <p>ก่อนเลือกมุม ลองดูเครื่องหมายของ a และ b ก่อน: จตุภาค I คือ (+,+), II คือ (-,+), III คือ (-,-) และ IV คือ (+,-)</p>
+        <div class="lesson-example">
+          <strong>ลองเขียน z = -1 + √3i ในรูปเชิงขั้ว</strong>
+          <p>r = √(1 + 3) = 2 จุด (-1, √3) อยู่จตุภาคที่ 2 จึงมี θ = 120°</p>
+          <p>จึงเขียนได้เป็น z = 2(cos 120° + i sin 120°)</p>
+        </div>
+        <p class="lesson-note"><strong>ข้อควรรู้:</strong> ถ้า z = 0 จะได้ r = 0 แต่ไม่มีมุม θ ที่แน่นอน</p>
+        <p>ถ้าเขียนจำนวนเชิงซ้อนเป็นรูปเชิงขั้วแล้ว การยกกำลัง n (จำนวนเต็ม) ทำได้ง่ายขึ้น: ยกกำลัง r และคูณมุมด้วย n</p>
+        <span class="lesson-formula">[r(cos θ + i sin θ)]ⁿ = rⁿ[cos(nθ) + i sin(nθ)]</span>
+        <div class="lesson-example">
+          <strong>ลองยกกำลัง [2(cos 30° + i sin 30°)]³</strong>
+          <p>= 2³[cos 90° + i sin 90°]</p>
+          <p>= 8(0 + i) = 8i</p>
+        </div>
+        <p class="lesson-note"><strong>จำสั้น ๆ:</strong> ยกกำลัง r แล้วคูณมุม θ ด้วยเลขชี้กำลัง</p>
+      </article>
+
+      <article class="lesson-section corner-panel" id="lesson-roots">
+        <h3>4. รากและสมการพหุนาม</h3>
+        <p>ถ้า z = r(cos θ + i sin θ) และ n เป็นจำนวนเต็มบวก z จะมีรากที่ n ทั้งหมด n ค่า แต่ละค่าจะมีมุมต่างกันรอบวง</p>
+        <span class="lesson-formula">wₖ = r^(1/n)[cos((θ + 360°k)/n) + i sin((θ + 360°k)/n)]</span>
+        <p>แทน k ด้วย 0, 1, ..., n - 1 มุมของรากจะกระจายห่างกันเท่า ๆ กัน ส่วนกรณี z = 0 รากทุกค่าคือ 0</p>
+        <div class="lesson-example">
+          <strong>ลองหารากที่สองทั้งหมดของ 3 + 4i</strong>
+          <p>ให้ w = x + yi แล้ว w² = (x² - y²) + 2xyi</p>
+          <p>เทียบส่วนจริงและจินตภาพ: x² - y² = 3 และ 2xy = 4</p>
+          <p>อีกทั้ง x² + y² = |w|² = |3 + 4i| = 5</p>
+          <p>บวกสมการแรกกับ x² + y² = 5 จะได้ 2x² = 8 หรือ x² = 4 จากนั้น y² = 1</p>
+          <p>เมื่อ xy = 2, x และ y ต้องมีเครื่องหมายเดียวกัน ดังนั้น w = 2 + i หรือ w = -2 - i</p>
+        </div>
+        <p><strong>สมการพหุนาม:</strong> การแก้ P(z) = 0 ก็คือหาค่า z ที่แทนลงไปแล้วทำให้พหุนามมีค่าเป็นศูนย์ รากที่ได้อาจเป็นจำนวนจริงหรือจำนวนเชิงซ้อน</p>
+        <p>ทฤษฎีบทมูลฐานของพีชคณิตบอกว่า พหุนามดีกรี n ที่ไม่ใช่ค่าคงตัวจะมีรากเชิงซ้อน n ราก เมื่อนับรากที่ซ้ำด้วย</p>
+        <span class="lesson-formula">az² + bz + c = 0 &nbsp; ⇒ &nbsp; z = (-b ± √(b² - 4ac)) / (2a), &nbsp; a ≠ 0</span>
+        <div class="lesson-example">
+          <strong>ลองแก้ z² + 4z + 13 = 0</strong>
+          <p>ใช้สูตรกำลังสอง: z = [-4 ± √(4² - 4(1)(13))] / 2</p>
+          <p>= [-4 ± √(-36)] / 2 = [-4 ± 6i] / 2</p>
+          <p>คำตอบจึงเป็น z = -2 + 3i หรือ z = -2 - 3i</p>
+          <p>ลองตรวจโดยแยกตัวประกอบ: (z + 2 - 3i)(z + 2 + 3i) = 0</p>
+        </div>
+      </article>
+
+      <aside class="lesson-section corner-panel">
+        <h3>ทบทวนสั้น ๆ ก่อนลองทำ</h3>
+        <ul>
+          <li>เขียน z = a + bi และแยกส่วนจริงกับส่วนจินตภาพได้</li>
+          <li>บวก ลบ คูณ หาร ใช้สังยุค และหาโมดูลัสได้</li>
+          <li>อ่านจุดบนระนาบเชิงซ้อนและเลือกรูปเชิงขั้วให้ตรงจตุภาค</li>
+          <li>หารากและแก้สมการพหุนามด้วยจำนวนเชิงซ้อนได้</li>
+        </ul>
+      </aside>
+      </div>
+
+      <div class="lesson-actions">
+        <button class="button lesson-start-practice" type="button">ลองทำแบบฝึกรวม 10 ข้อ <span aria-hidden="true">→</span></button>
+        <a class="quiz-secondary" href="#courses">กลับไปเลือกบทเรียน</a>
+      </div>
+    </section>
+
+    <section class="courses section" id="courses" aria-label="เลือกหัวข้อเรียน">
+      <div class="wrap">
+        <div class="course-grid">
+          <a class="course-card corner-panel" href="?topic=complex-meaning#practice">
+            <div class="course-top"><span class="level">บทที่ 1</span></div>
+            <h3>รู้จักจำนวนเชิงซ้อน</h3>
+            <p>เริ่มจากรูป a + bi แล้วทำความรู้จักส่วนจริง ส่วนจินตภาพ และหน่วย i</p>
+            <div class="course-meta"><span>แบบฝึก 10 ข้อ</span><span class="course-action">เริ่มทำ →</span></div>
+          </a>
+          <a class="course-card corner-panel" href="?topic=complex-algebra#practice">
+            <div class="course-top"><span class="level">บทที่ 2</span></div>
+            <h3>คำนวณ สังยุค และโมดูลัส</h3>
+            <p>ลองบวก ลบ คูณ หาร พร้อมเรียนรู้การใช้สังยุคและการหาโมดูลัส</p>
+            <div class="course-meta"><span>แบบฝึก 10 ข้อ</span><span class="course-action">เริ่มทำ →</span></div>
+          </a>
+          <a class="course-card corner-panel" href="?topic=complex-polar#practice">
+            <div class="course-top"><span class="level">บทที่ 3</span></div>
+            <h3>ระนาบเชิงซ้อนและรูปเชิงขั้ว</h3>
+            <p>วางจำนวนเชิงซ้อนลงบนระนาบ แล้วลองเขียนให้อยู่ในรูปเชิงขั้ว</p>
+            <div class="course-meta"><span>แบบฝึก 10 ข้อ</span><span class="course-action">เริ่มทำ →</span></div>
+          </a>
+          <a class="course-card corner-panel" href="?topic=complex-roots#practice">
+            <div class="course-top"><span class="level">บทที่ 4</span></div>
+            <h3>รากและสมการพหุนาม</h3>
+            <p>ฝึกหารากของจำนวนเชิงซ้อน แล้วนำไปใช้แก้สมการพหุนาม</p>
+            <div class="course-meta"><span>แบบฝึก 10 ข้อ</span><span class="course-action">เริ่มทำ →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section minigame" id="minigame" aria-labelledby="minigame-title">
+      <div class="wrap">
+        <header class="minigame-intro">
+          <div class="eyebrow">《 มินิเกม · จำนวนเชิงซ้อน 60 ข้อ 》</div>
+          <h2 id="minigame-title">ท้าทายความรู้จำนวนเชิงซ้อน</h2>
+          <p>ตอบคำถามหัวข้อละ 15 ข้อให้ครบทั้ง 4 หัวข้อ รวม 60 ข้อ ระบบจะพาไปหัวข้อถัดไปอัตโนมัติ พร้อมวิธีคิดหลังตอบทุกข้อ</p>
+        </header>
+        <div class="match-join corner-panel" id="match-join">
+          <h3>ก่อนเริ่มเกม</h3>
+          <p>เลือกชื่อเล่น แล้วเริ่มทำโจทย์จำนวนเชิงซ้อนทั้ง 4 หัวข้อกันเลย!</p>
+          <form class="match-join-form">
+            <label for="match-player-input">อยากให้เราเรียกว่าอะไร?</label>
+            <div class="match-join-controls">
+              <input id="match-player-input" name="playerName" type="text" maxlength="24" autocomplete="nickname" placeholder="ใส่ชื่อ" required>
+              <button class="button" type="submit">ไปกันเลย <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="match-join-error" id="match-join-error" role="alert" hidden>พิมพ์ชื่อเล่นก่อนนะ แล้วค่อยเริ่มเกม</p>
+          </form>
+        </div>
+        <div class="minigame-shell corner-panel" hidden>
+          <aside class="minigame-controls" aria-label="ความคืบหน้าและคะแนนมินิเกม">
+          <p class="match-player">ผู้เล่น: <strong id="match-player-name"></strong></p>
+          <h3>ความคืบหน้าหัวข้อ</h3>
+            <div class="match-topic-list" role="group" aria-label="หัวข้อคำถาม">
+              <button class="match-topic-button" type="button" data-match-topic="complex-meaning" aria-pressed="true"><span>1 · ความหมายและโครงสร้าง</span><span class="match-topic-status" hidden></span></button>
+              <button class="match-topic-button" type="button" data-match-topic="complex-algebra" aria-pressed="false"><span>2 · พีชคณิตและโมดูลัส</span><span class="match-topic-status" hidden></span></button>
+              <button class="match-topic-button" type="button" data-match-topic="complex-polar" aria-pressed="false"><span>3 · รูปเชิงขั้ว</span><span class="match-topic-status" hidden></span></button>
+              <button class="match-topic-button" type="button" data-match-topic="complex-roots" aria-pressed="false"><span>4 · รากและสมการ</span><span class="match-topic-status" hidden></span></button>
+            </div>
+            <div class="match-score-row">
+              <span id="match-topic-title">ความหมายและโครงสร้าง</span>
+              <span class="match-score" id="match-score">ตอบถูก 0 จาก 15 ข้อ</span>
+            </div>
+            <div class="match-progress" role="progressbar" aria-label="ความคืบหน้ามินิเกม" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+              <div class="match-progress-bar"></div>
+            </div>
+            <p class="match-status" id="match-status" role="status" aria-live="polite">เลือกคำตอบที่คิดว่าถูกได้เลย</p>
+          </aside>
+          <div class="match-board" aria-label="คำถามและตัวเลือก">
+            <div class="match-question-panel" id="match-question-panel">
+              <p class="match-question-count" id="match-question-count"></p>
+              <h3 class="match-question-prompt" id="match-question-prompt" tabindex="-1"></h3>
+              <div class="match-card-list" id="match-answer-options" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+              <p class="match-explanation" id="match-explanation" hidden>
+                <strong>วิธีคิด</strong>
+                <span id="match-explanation-text"></span>
+              </p>
+              <button class="button match-next" id="match-next" type="button" disabled>ตอบคำถามก่อน</button>
+            </div>
+            <div class="match-complete" id="match-complete" role="status" hidden>
+              <h3 id="match-complete-title" tabindex="-1">จบเกมแล้ว!</h3>
+              <p class="match-complete-score" id="match-complete-score"></p>
+              <p class="match-complete-next" id="match-complete-next" hidden></p>
+              <div class="match-complete-summary" id="match-complete-summary" hidden>
+                <p><strong>คะแนนแยกตามหัวข้อ:</strong> <span id="match-complete-breakdown"></span></p>
+                <p><strong>แนะนำให้ทบทวน:</strong> <span id="match-complete-recommendation"></span> <a class="match-study-link" id="match-complete-study-link" href="?lesson=complex#lesson">ไปอ่านบทเรียน →</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section practice" id="practice" aria-labelledby="practice-title">
+      <div class="practice-card practice-card-empty corner-panel">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> ฝึกทำโจทย์ · 10 ข้อ</div>
+          <h2 id="practice-title">อยากฝึกเรื่องไหน<br>เลือกได้เลย</h2>
+          <p id="practice-description">เลือกหัวข้อด้านบนเพื่อเริ่มทำแบบฝึกได้ทันที มีวิธีคิดให้ดูทุกข้อ</p>
+        </div>
+        <div class="quiz" aria-label="แบบฝึกหัดคณิตศาสตร์" hidden>
+          <div class="quiz-active" hidden>
+            <div class="quiz-status">
+              <span class="quiz-label" id="quiz-topic"></span>
+              <span class="quiz-score" id="quiz-score">คะแนน 0</span>
+            </div>
+            <div class="quiz-count" id="quiz-count">ข้อ 1 จาก 10</div>
+            <div class="quiz-progress" role="progressbar" aria-label="ความคืบหน้าแบบฝึกหัด" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+              <div class="quiz-progress-bar"></div>
+            </div>
+            <h3 class="quiz-question" id="quiz-question" tabindex="-1"></h3>
+            <div class="quiz-options" role="group" aria-label="เลือกคำตอบ"></div>
+            <p class="quiz-feedback" role="status" aria-live="polite" hidden></p>
+            <button class="button quiz-next" type="button" hidden>ข้อถัดไป <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="quiz-result" aria-live="polite" hidden>
+            <div class="quiz-label">ครบ 10 ข้อแล้ว!</div>
+            <h3 class="quiz-result-title"></h3>
+            <p class="quiz-result-copy"></p>
+            <div class="quiz-result-actions">
+              <button class="button quiz-restart" type="button">ลองหัวข้อนี้อีกครั้ง</button>
+              <a class="quiz-secondary" href="#courses">เลือกบทเรียนอื่น</a>
+              <a class="quiz-secondary quiz-return" href="#">กลับหน้าก่อน</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const languageToggle = document.querySelector(".language-toggle");
+    const englishText = {
+      "MathBloom — คณิตเข้าใจง่าย ฝึกได้ทุกวัน": "MathBloom — Math Made Easy, Practice Every Day",
+      "MathBloom หน้าแรก": "MathBloom home",
+      "เปิดเมนู": "Open menu",
+      "ปิดเมนู": "Close menu",
+      "เมนูหลัก": "Main menu",
+      "คอร์สเรียน": "Lessons",
+      "มินิเกม": "Mini-game",
+      "แบบฝึกหัด": "Practice",
+      "เปิดโหมดมืด": "Switch to dark mode",
+      "เปิดโหมดสว่าง": "Switch to light mode",
+      "โหมดมืด": "Dark mode",
+      "โหมดสว่าง": "Light mode",
+      "คณิตไม่ยากอย่างที่คิด": "Math is easier than you think",
+      "ค่อย ๆ เก่งขึ้นได้ทุกวัน": "Get a little better every day",
+      "มาเรียนรู้ทีละเรื่อง ลองคิดไปพร้อมกัน แล้วจะเห็นว่าคณิตศาสตร์เข้าใจได้กว่าที่คิด": "Learn one topic at a time and think along. You'll see that math is easier to understand than you imagined.",
+      "เริ่มเรียนจำนวนเชิงซ้อน": "Start learning complex numbers",
+      "《 พีชคณิต · จำนวนเชิงซ้อน 》": "《 Algebra · Complex Numbers 》",
+      "มาทำความเข้าใจจำนวนเชิงซ้อนไปด้วยกัน": "Let's understand complex numbers together",
+      "เริ่มจากพื้นฐาน แล้วค่อย ๆ ไปต่อทั้งการคำนวณ รูปเชิงขั้ว และการหาราก มีตัวอย่างให้ดูทีละขั้น พร้อมแบบฝึกให้ลองทำเอง": "Start with the basics, then explore calculations, polar form, and roots. Follow step-by-step examples and try exercises on your own.",
+      "สารบัญบทเรียน": "Lesson contents",
+      "1. รู้จักจำนวนเชิงซ้อน": "1. Introduction to Complex Numbers",
+      "2. คำนวณ สังยุค และโมดูลัส": "2. Operations, Conjugates, and Modulus",
+      "3. ระนาบเชิงซ้อนและรูปเชิงขั้ว": "3. The Complex Plane and Polar Form",
+      "4. รากและสมการพหุนาม": "4. Roots and Polynomial Equations",
+      "ซ่อนเนื้อหาบทเรียน": "Hide lesson content",
+      "แสดงเนื้อหาบทเรียน": "Show lesson content",
+      "จำนวนเชิงซ้อนเขียนในรูป": "A complex number is written in the form",
+      " โดย a และ b เป็นจำนวนจริง ส่วน i คือหน่วยจินตภาพ ซึ่งมีสมบัติว่า i² = -1": " where a and b are real numbers, and i is the imaginary unit with the property i² = -1.",
+      " &nbsp; และ &nbsp; ": " &nbsp; and &nbsp; ",
+      "Re(z) = a and Im(z) = b": "Re(z) = a and Im(z) = b",
+      "Re(z) = a และ Im(z) = b": "Re(z) = a and Im(z) = b",
+      " คือ ": " is ",
+      "Re(z) คือ": "Re(z) is",
+      "ส่วนจริง": "the real part",
+      "ส่วนจินตภาพ": "the imaginary part",
+      " ส่วน Im(z) คือ": " while Im(z) is",
+      " จำไว้ว่าค่า Im(z) คือ b ไม่ใช่ทั้งพจน์ bi": ". Remember that Im(z) is b, not the entire term bi.",
+      "ลองดูตัวอย่าง": "Example",
+      "ถ้า z = -3 + 4i จะได้ Re(z) = -3 และ Im(z) = 4": "If z = -3 + 4i, then Re(z) = -3 and Im(z) = 4.",
+      "บนระนาบเชิงซ้อน z นี้แทนจุด (-3, 4) โดยแกนนอนคือส่วนจริง และแกนตั้งคือส่วนจินตภาพ": "On the complex plane, z is the point (-3, 4). The horizontal axis is the real part, and the vertical axis is the imaginary part.",
+      "จำง่าย ๆ:": "Remember:",
+      " ถ้า b = 0 จำนวนนี้เป็นจำนวนจริง เช่น 5 = 5 + 0i แต่ถ้า a = 0 จะเป็นจำนวนจินตภาพล้วน เช่น -2i": " if b = 0, the number is real, such as 5 = 5 + 0i. If a = 0, it is purely imaginary, such as -2i.",
+      "จำนวนเชิงซ้อนสองจำนวนจะเท่ากันเมื่อส่วนจริงเท่ากัน และส่วนจินตภาพก็เท่ากันด้วย": "Two complex numbers are equal when their real parts and imaginary parts are equal, respectively.",
+      " ก็ต่อเมื่อ ": " if and only if ",
+      "a + bi = c + di ก็ต่อเมื่อ a = c และ b = d": "a + bi = c + di if and only if a = c and b = d",
+      "ลองหา x และ y": "Find x and y",
+      "เทียบส่วนจริงก่อน: 2x - 1 = 5 จึงได้ x = 3": "First compare the real parts: 2x - 1 = 5, so x = 3.",
+      "จากนั้นเทียบสัมประสิทธิ์ของ i: y + 3 = -2 จึงได้ y = -5": "Then compare the coefficients of i: y + 3 = -2, so y = -5.",
+      "คำตอบคือ x = 3 และ y = -5": "The answer is x = 3 and y = -5.",
+      "เพราะ i² = -1 กำลังของ i จึงวนกลับมาซ้ำทุก ๆ 4 ขั้น": "Since i² = -1, powers of i repeat every four steps.",
+      "ถ้า n เป็นจำนวนเต็มไม่ลบ ลองหาร n ด้วย 4 แล้วดูเศษ r คำตอบจะตรงกับ iʳ ในวงจรด้านบน": "For a non-negative integer n, divide n by 4 and let r be the remainder. The result is the corresponding value of iʳ in the cycle above.",
+      "ลองหา i²³": "Find i²³",
+      " เหลือเศษ ": " with a remainder of ",
+      " ดังนั้น ": " so ",
+      "23 = 4 × 5 + 3 เหลือเศษ 3 ดังนั้น i²³ = i³ = -i": "23 = 4 × 5 + 3, with a remainder of 3, so i²³ = i³ = -i.",
+      "บวกและลบ:": "Addition and subtraction:",
+      " นำส่วนจริงมาคิดด้วยกัน แล้วรวมพจน์ที่มี i เข้าด้วยกัน": " combine the real parts, then combine the terms containing i.",
+      "นำส่วนจริงมาคิดด้วยกัน แล้วรวมพจน์ที่มี i เข้าด้วยกัน": "Combine the real parts, then combine the terms containing i.",
+      "ลองบวกดู": "Addition example",
+      "ลองลบดู": "Subtraction example",
+      "คูณ:": "Multiplication:",
+      " กระจายพจน์เหมือนตอนคูณพหุนาม แล้วแทน i² ด้วย -1": " expand as you would when multiplying polynomials, then replace i² with -1.",
+      "กระจายพจน์เหมือนตอนคูณพหุนาม แล้วแทน i² ด้วย -1": "Expand as you would when multiplying polynomials, then replace i² with -1.",
+      "ลองคูณดู": "Multiplication example",
+      "หาร:": "Division:",
+      " คูณทั้งเศษและส่วนด้วยสังยุคของตัวส่วน วิธีนี้จะช่วยให้ตัวส่วนกลายเป็นจำนวนจริง": " multiply both numerator and denominator by the denominator's conjugate to make the denominator real.",
+      "คูณทั้งเศษและส่วนด้วยสังยุคของตัวส่วน วิธีนี้จะช่วยให้ตัวส่วนกลายเป็นจำนวนจริง": "Multiply both numerator and denominator by the denominator's conjugate to make the denominator real.",
+      " เมื่อ c + di ≠ 0": " when c + di ≠ 0",
+      "(a + bi) / (c + di) = ((a + bi)(c - di)) / (c² + d²), เมื่อ c + di ≠ 0": "(a + bi) / (c + di) = ((a + bi)(c - di)) / (c² + d²), when c + di ≠ 0.",
+      "ลองหารดู": "Division example",
+      " คูณเศษและส่วนด้วย 1 + i": " multiply the numerator and denominator by 1 + i.",
+      "(4 + 2i) / (1 - i) คูณเศษและส่วนด้วย 1 + i": "(4 + 2i) / (1 - i): multiply the numerator and denominator by 1 + i.",
+      "เศษ = (4 + 2i)(1 + i) = 2 + 6i และส่วน = (1 - i)(1 + i) = 2": "Numerator = (4 + 2i)(1 + i) = 2 + 6i, and denominator = (1 - i)(1 + i) = 2.",
+      "จึงได้ (2 + 6i) / 2 = 1 + 3i": "Therefore, (2 + 6i) / 2 = 1 + 3i.",
+      "สังยุคของ z = a + bi เขียนเป็น z̄ = a - bi แค่เปลี่ยนเครื่องหมายหน้าพจน์ i เท่านั้น": "The conjugate of z = a + bi is written z̄ = a - bi; only the sign before the i-term changes.",
+      "ลองดูสมบัติเหล่านี้ จะเห็นว่าสังยุคช่วยแยกส่วนจริงและส่วนจินตภาพได้:": "These properties show how conjugates help separate the real and imaginary parts:",
+      "โมดูลัส": "Modulus",
+      " |z| คือระยะจากจุด z ไปยังจุดกำเนิดบนระนาบเชิงซ้อน": " |z| is the distance from point z to the origin on the complex plane.",
+      "|z| คือระยะจากจุด z ไปยังจุดกำเนิดบนระนาบเชิงซ้อน": "|z| is the distance from point z to the origin on the complex plane.",
+      "ลองหาโมดูลัสและสังยุค เมื่อ z = -5 + 12i": "Find the modulus and conjugate when z = -5 + 12i",
+      "สังยุคของ z คือ z̄ = -5 - 12i": "The conjugate of z is z̄ = -5 - 12i.",
+      "เรามอง z = a + bi เป็นจุด (a, b) บนระนาบได้ หรือจะเขียนเป็นระยะ r จากจุดกำเนิดกับมุม θ ที่วัดจากแกนจริงบวกก็ได้": "We can view z = a + bi as the point (a, b) on the plane, or describe it by its distance r from the origin and angle θ measured from the positive real axis.",
+      "เวลาวาดบนระนาบเชิงซ้อน:": "Plotting on the complex plane:",
+      " ให้แกนนอนแทน Re(z) = a และแกนตั้งแทน Im(z) = b แล้วทำเครื่องหมายที่ (a, b) เช่น z = -1 + √3i จะอยู่ซ้าย 1 หน่วยและสูงขึ้น √3 หน่วย ในจตุภาคที่ 2": " use the horizontal axis for Re(z) = a and the vertical axis for Im(z) = b, then mark (a, b). For example, z = -1 + √3i is 1 unit left and √3 units up, in quadrant II.",
+      "ให้แกนนอนแทน Re(z) = a และแกนตั้งแทน Im(z) = b แล้วทำเครื่องหมายที่ (a, b) เช่น z = -1 + √3i จะอยู่ซ้าย 1 หน่วยและสูงขึ้น √3 หน่วย ในจตุภาคที่ 2": "Use the horizontal axis for Re(z) = a and the vertical axis for Im(z) = b, then mark (a, b). For example, z = -1 + √3i is 1 unit left and √3 units up, in quadrant II.",
+      "cos θ = a/r และ sin θ = b/r": "cos θ = a/r and sin θ = b/r.",
+      "เลือก θ ให้ตรงกับจตุภาคของจุด (a, b) อย่าดูจาก arctan เพียงอย่างเดียว": "Choose θ according to the quadrant of (a, b); do not rely on arctan alone.",
+      "เลือก θ ให้ตรงกับจตุภาคของจุด (a, b) อย่าดูจาก arctan เพียงอย่างเดียว": "Choose θ according to the quadrant of (a, b); do not rely on arctan alone.",
+      "ก่อนเลือกมุม ลองดูเครื่องหมายของ a และ b ก่อน: จตุภาค I คือ (+,+), II คือ (-,+), III คือ (-,-) และ IV คือ (+,-)": "Before choosing an angle, check the signs of a and b: quadrant I is (+,+), II is (-,+), III is (-,-), and IV is (+,-).",
+      "ลองเขียน z = -1 + √3i ในรูปเชิงขั้ว": "Write z = -1 + √3i in polar form",
+      " จุด (-1, √3) อยู่จตุภาคที่ 2 จึงมี θ = 120°": " The point (-1, √3) is in quadrant II, so θ = 120°.",
+      "r = √(1 + 3) = 2 จุด (-1, √3) อยู่จตุภาคที่ 2 จึงมี θ = 120°": "r = √(1 + 3) = 2. The point (-1, √3) is in quadrant II, so θ = 120°.",
+      "จึงเขียนได้เป็น z = 2(cos 120° + i sin 120°)": "Therefore, z = 2(cos 120° + i sin 120°).",
+      "ข้อควรรู้:": "Note:",
+      " ถ้า z = 0 จะได้ r = 0 แต่ไม่มีมุม θ ที่แน่นอน": " if z = 0, then r = 0, but θ is undefined.",
+      "ถ้า z = 0 จะได้ r = 0 แต่ไม่มีมุม θ ที่แน่นอน": "If z = 0, then r = 0, but θ is undefined.",
+      "ถ้าเขียนจำนวนเชิงซ้อนเป็นรูปเชิงขั้วแล้ว การยกกำลัง n (จำนวนเต็ม) ทำได้ง่ายขึ้น: ยกกำลัง r และคูณมุมด้วย n": "Once a complex number is in polar form, raising it to an integer power n is easy: raise r to n and multiply the angle by n.",
+      "ลองยกกำลัง [2(cos 30° + i sin 30°)]³": "Raise [2(cos 30° + i sin 30°)]³ to a power",
+      "จำสั้น ๆ:": "In short:",
+      " ยกกำลัง r แล้วคูณมุม θ ด้วยเลขชี้กำลัง": " raise r to the power, then multiply angle θ by the exponent.",
+      "ยกกำลัง r แล้วคูณมุม θ ด้วยเลขชี้กำลัง": "Raise r to the power, then multiply angle θ by the exponent.",
+      "ถ้า z = r(cos θ + i sin θ) และ n เป็นจำนวนเต็มบวก z จะมีรากที่ n ทั้งหมด n ค่า แต่ละค่าจะมีมุมต่างกันรอบวง": "If z = r(cos θ + i sin θ) and n is a positive integer, z has n distinct nth roots, each at a different angle around the circle.",
+      "แทน k ด้วย 0, 1, ..., n - 1 มุมของรากจะกระจายห่างกันเท่า ๆ กัน ส่วนกรณี z = 0 รากทุกค่าคือ 0": "Substitute k = 0, 1, ..., n - 1. The roots' angles are evenly spaced. If z = 0, every root is 0.",
+      "ลองหารากที่สองทั้งหมดของ 3 + 4i": "Find both square roots of 3 + 4i",
+      "ให้ w = x + yi แล้ว w² = (x² - y²) + 2xyi": "Let w = x + yi. Then w² = (x² - y²) + 2xyi.",
+      "เทียบส่วนจริงและจินตภาพ: x² - y² = 3 และ 2xy = 4": "Compare real and imaginary parts: x² - y² = 3 and 2xy = 4.",
+      "อีกทั้ง x² + y² = |w|² = |3 + 4i| = 5": "Also, x² + y² = |w|² = |3 + 4i| = 5.",
+      "บวกสมการแรกกับ x² + y² = 5 จะได้ 2x² = 8 หรือ x² = 4 จากนั้น y² = 1": "Adding the first equation to x² + y² = 5 gives 2x² = 8, so x² = 4. Then y² = 1.",
+      "เมื่อ xy = 2, x และ y ต้องมีเครื่องหมายเดียวกัน ดังนั้น w = 2 + i หรือ w = -2 - i": "Since xy = 2, x and y have the same sign. Thus w = 2 + i or w = -2 - i.",
+      "สมการพหุนาม:": "Polynomial equations:",
+      " การแก้ P(z) = 0 ก็คือหาค่า z ที่แทนลงไปแล้วทำให้พหุนามมีค่าเป็นศูนย์ รากที่ได้อาจเป็นจำนวนจริงหรือจำนวนเชิงซ้อน": " solving P(z) = 0 means finding values of z that make the polynomial equal zero. The roots may be real or complex.",
+      "การแก้ P(z) = 0 ก็คือหาค่า z ที่แทนลงไปแล้วทำให้พหุนามมีค่าเป็นศูนย์ รากที่ได้อาจเป็นจำนวนจริงหรือจำนวนเชิงซ้อน": "Solving P(z) = 0 means finding values of z that make the polynomial equal zero. The roots may be real or complex.",
+      "ทฤษฎีบทมูลฐานของพีชคณิตบอกว่า พหุนามดีกรี n ที่ไม่ใช่ค่าคงตัวจะมีรากเชิงซ้อน n ราก เมื่อนับรากที่ซ้ำด้วย": "The Fundamental Theorem of Algebra states that every non-constant polynomial of degree n has n complex roots, counting multiplicity.",
+      "ลองแก้ z² + 4z + 13 = 0": "Solve z² + 4z + 13 = 0",
+      "ใช้สูตรกำลังสอง: z = [-4 ± √(4² - 4(1)(13))] / 2": "Using the quadratic formula: z = [-4 ± √(4² - 4(1)(13))] / 2.",
+      "คำตอบจึงเป็น z = -2 + 3i หรือ z = -2 - 3i": "Therefore, z = -2 + 3i or z = -2 - 3i.",
+      "ลองตรวจโดยแยกตัวประกอบ: (z + 2 - 3i)(z + 2 + 3i) = 0": "Check by factoring: (z + 2 - 3i)(z + 2 + 3i) = 0.",
+      "ทบทวนสั้น ๆ ก่อนลองทำ": "Quick Review Before You Practice",
+      "เขียน z = a + bi และแยกส่วนจริงกับส่วนจินตภาพได้": "Write z = a + bi and identify its real and imaginary parts.",
+      "บวก ลบ คูณ หาร ใช้สังยุค และหาโมดูลัสได้": "Add, subtract, multiply, divide, use conjugates, and find the modulus.",
+      "อ่านจุดบนระนาบเชิงซ้อนและเลือกรูปเชิงขั้วให้ตรงจตุภาค": "Read points on the complex plane and choose polar forms for the correct quadrant.",
+      "หารากและแก้สมการพหุนามด้วยจำนวนเชิงซ้อนได้": "Find roots and solve polynomial equations using complex numbers.",
+      "ลองทำแบบฝึกรวม 10 ข้อ ": "Try 10 mixed exercises ",
+      "กลับไปเลือกบทเรียน": "Back to lessons",
+      "เลือกหัวข้อเรียน": "Choose a lesson",
+      "บทที่ 1": "Lesson 1",
+      "บทที่ 2": "Lesson 2",
+      "บทที่ 3": "Lesson 3",
+      "บทที่ 4": "Lesson 4",
+      "บทเรียน": "Lesson",
+      "แบบฝึก 10 ข้อ": "10-question practice",
+      "เริ่มทำ →": "Start practicing →",
+      "รู้จักจำนวนเชิงซ้อน": "Introduction to Complex Numbers",
+      "เริ่มจากรูป a + bi แล้วทำความรู้จักส่วนจริง ส่วนจินตภาพ และหน่วย i": "Start with a + bi and learn about the real part, imaginary part, and unit i.",
+      "เรียนรู้จำนวนเชิงซ้อน": "Learn about complex numbers",
+      "คำนวณ สังยุค และโมดูลัส": "Operations, Conjugates, and Modulus",
+      "ลองบวก ลบ คูณ หาร พร้อมเรียนรู้การใช้สังยุคและการหาโมดูลัส": "Practice addition, subtraction, multiplication, and division, as well as conjugates and modulus.",
+      "เรียนการคำนวณ สังยุค และโมดูลัส": "Learn operations, conjugates, and modulus",
+      "ระนาบเชิงซ้อนและรูปเชิงขั้ว": "The Complex Plane and Polar Form",
+      "วางจำนวนเชิงซ้อนลงบนระนาบ แล้วลองเขียนให้อยู่ในรูปเชิงขั้ว": "Plot complex numbers on the plane and write them in polar form.",
+      "เรียนรู้ระนาบเชิงซ้อนและรูปเชิงขั้ว": "Learn the complex plane and polar form",
+      "รากและสมการพหุนาม": "Roots and Polynomial Equations",
+      "ฝึกหารากของจำนวนเชิงซ้อน แล้วนำไปใช้แก้สมการพหุนาม": "Find roots of complex numbers and use them to solve polynomial equations.",
+      "เรียนเรื่องรากและสมการพหุนาม": "Learn about roots and polynomial equations",
+      "ฝึกทำโจทย์ · 10 ข้อ": "Practice · 10 Questions",
+      "อยากฝึกเรื่องไหน": "What would you like to practice?",
+      "เลือกได้เลย": "Choose a topic",
+      "เลือกหัวข้อด้านบนเพื่อเริ่มทำแบบฝึกได้ทันที มีวิธีคิดให้ดูทุกข้อ": "Choose a topic above to start practicing right away. Every question includes a step-by-step solution.",
+      "《 มินิเกม · จำนวนเชิงซ้อน 60 ข้อ 》": "《 Mini-game · Complex Numbers · 60 Questions 》",
+      "ท้าทายความรู้จำนวนเชิงซ้อน": "Challenge Your Complex Number Skills",
+      "ตอบคำถามหัวข้อละ 15 ข้อให้ครบทั้ง 4 หัวข้อ รวม 60 ข้อ ระบบจะพาไปหัวข้อถัดไปอัตโนมัติ พร้อมวิธีคิดหลังตอบทุกข้อ": "Answer 15 questions in each of the four topics, for 60 questions total. The next topic starts automatically, with a solution after every answer.",
+      "ก่อนเริ่มเกม": "Before You Start",
+      "เลือกชื่อเล่น แล้วเริ่มทำโจทย์จำนวนเชิงซ้อนทั้ง 4 หัวข้อกันเลย!": "Choose a nickname and start all four complex-number topics!",
+      "อยากให้เราเรียกว่าอะไร?": "What should we call you?",
+      "ใส่ชื่อ": "Enter your name",
+      "ไปกันเลย": "Let's go",
+      "พิมพ์ชื่อเล่นก่อนนะ แล้วค่อยเริ่มเกม": "Please enter a nickname before starting the game.",
+      "ความคืบหน้าและคะแนนมินิเกม": "Mini-game progress and score",
+      "ผู้เล่น:": "Player:",
+      "ความคืบหน้าหัวข้อ": "Topic progress",
+      "หัวข้อคำถาม": "Question topics",
+      "ความคืบหน้ามินิเกม": "Mini-game progress",
+      "ความคืบหน้าแบบฝึกหัด": "Practice progress",
+      "แบบฝึกหัดคณิตศาสตร์": "Math exercises",
+      "เลือกคำตอบ": "Answer choices",
+      "1 · ความหมายและโครงสร้าง": "1 · Meaning and Structure",
+      "2 · พีชคณิตและโมดูลัส": "2 · Algebra and Modulus",
+      "3 · รูปเชิงขั้ว": "3 · Polar Form",
+      "4 · รากและสมการ": "4 · Roots and Equations",
+      "ความหมายและโครงสร้าง": "Meaning and Structure",
+      "เลือกคำตอบที่คิดว่าถูกได้เลย": "Choose the answer you think is correct.",
+      "คำถามและตัวเลือก": "Question and answer choices",
+      "ตัวเลือกคำตอบ": "Answer choices",
+      "วิธีคิด": "Solution",
+      "ตอบคำถามก่อน": "Answer the question first",
+      "ตอบคำถามก่อนนะ": "Choose an answer first",
+      "จบเกมแล้ว!": "Game complete!",
+      "คะแนนแยกตามหัวข้อ:": "Scores by topic:",
+      "แนะนำให้ทบทวน:": "Recommended review:",
+      "ไปอ่านบทเรียน →": "Read the lesson →",
+      "เลือกบทเรียนด้านบน": "Choose a lesson above",
+      "ค่อย ๆ เก่งขึ้นได้ทุกวัน": "Get a little better every day",
+      "เลขและการคำนวณ": "Arithmetic",
+      "เรขาคณิตรอบตัว": "Everyday Geometry",
+      "ความหมายและโครงสร้างของจำนวนเชิงซ้อน": "Meaning and Structure of Complex Numbers",
+      "ความหมายและโครงสร้าง": "Meaning and Structure",
+      "พีชคณิตและโมดูลัส": "Algebra and Modulus",
+      "กราฟและรูปเชิงขั้ว": "Graphs and Polar Form",
+      "รากและสมการพหุนาม": "Roots and Polynomial Equations",
+      "สรุปจำนวนเชิงซ้อน": "Complex Numbers Review",
+      "ระบุส่วนจริง Re(z)": "Identify the real part Re(z)",
+      "อ่านสัมประสิทธิ์ส่วนจินตภาพ Im(z)": "Identify the coefficient of the imaginary part Im(z)",
+      "คำนวณกำลังของ i": "Calculate powers of i",
+      "เทียบส่วนจริงเพื่อแก้ตัวแปร": "Compare real parts to solve for a variable",
+      "เทียบส่วนจินตภาพเพื่อแก้ตัวแปร": "Compare imaginary parts to solve for a variable",
+      "แยกจำนวนจริงออกจากจำนวนเชิงซ้อน": "Distinguish real and complex numbers",
+      "ระบุพิกัดบนระนาบเชิงซ้อน": "Identify coordinates on the complex plane",
+      "เขียนจำนวนในรูป a + bi": "Write a number in the form a + bi",
+      "บวกจำนวนเชิงซ้อน": "Add complex numbers",
+      "ลบจำนวนเชิงซ้อน": "Subtract complex numbers",
+      "คูณจำนวนเชิงซ้อน": "Multiply complex numbers",
+      "หารจำนวนเชิงซ้อน": "Divide complex numbers",
+      "หาสังยุค": "Find the conjugate",
+      "หาโมดูลัส": "Find the modulus",
+      "ใช้ผลบวกกับสังยุค": "Use the sum with the conjugate",
+      "ใช้ผลต่างกับสังยุค": "Use the difference with the conjugate",
+      "คูณจำนวนกับสังยุค": "Multiply a number by its conjugate",
+      "แปลงเป็นรูปเชิงขั้ว": "Convert to polar form",
+      "หามุมในจตุภาคที่ I": "Find the angle in quadrant I",
+      "หามุมในจตุภาคที่ II": "Find the angle in quadrant II",
+      "หามุมในจตุภาคที่ III": "Find the angle in quadrant III",
+      "หามุมในจตุภาคที่ IV": "Find the angle in quadrant IV",
+      "หามุมบนแกนจริงลบ": "Find the angle on the negative real axis",
+      "หามุมบนแกนจินตภาพลบ": "Find the angle on the negative imaginary axis",
+      "ใช้ทฤษฎีบทเดอมัวฟวร์": "Apply De Moivre's theorem",
+      "แปลงรูปเชิงขั้วเป็น a + bi": "Convert polar form to a + bi",
+      "หารากที่สองของจำนวนเชิงซ้อน": "Find square roots of a complex number",
+      "หารากที่สองของจำนวนจริงลบ": "Find square roots of a negative real number",
+      "แก้สมการกำลังสองเชิงซ้อน": "Solve a complex quadratic equation",
+      "เข้าใจจำนวนรากที่ n": "Understand the number of nth roots",
+      "ใช้รากที่สองของ -1": "Use the square roots of -1",
+      "ถ้า z = -3 + 4i แล้ว Re(z) และ Im(z) คือเท่าไร?": "If z = -3 + 4i, what are Re(z) and Im(z)?",
+      "-3 และ 4": "-3 and 4",
+      "4 และ -3": "4 and -3",
+      "-3 และ -4": "-3 and -4",
+      "3 และ 4": "3 and 4",
+      "เทียบกับ z = a + bi จะได้ a = -3 และ b = 4 ดังนั้น Re(z) = -3 และ Im(z) = 4": "Compare with z = a + bi: a = -3 and b = 4, so Re(z) = -3 and Im(z) = 4.",
+      "ถ้า z = 4 - 7i ค่า Im(z) คือข้อใด?": "If z = 4 - 7i, what is Im(z)?",
+      "Im(z) คือสัมประสิทธิ์ของ i ไม่ใช่ทั้งพจน์ จึงได้ Im(z) = -7": "Im(z) is the coefficient of i, not the entire term, so Im(z) = -7.",
+      "ถ้า (x + 2) + 3yi = 5 - 6i แล้ว x และ y เท่ากับเท่าไร?": "If (x + 2) + 3yi = 5 - 6i, what are x and y?",
+      "x = 3, y = -2": "x = 3, y = -2",
+      "x = 7, y = 2": "x = 7, y = 2",
+      "x = 3, y = 2": "x = 3, y = 2",
+      "x = -3, y = -2": "x = -3, y = -2",
+      "เทียบส่วนจริง x + 2 = 5 จึง x = 3; เทียบสัมประสิทธิ์ของ i คือ 3y = -6 จึง y = -2": "Compare real parts: x + 2 = 5, so x = 3. Compare coefficients of i: 3y = -6, so y = -2.",
+      "จำนวน z = -6i มีส่วนจริงและสัมประสิทธิ์ส่วนจินตภาพเท่าไร?": "For z = -6i, what are its real part and imaginary coefficient?",
+      "0 และ -6": "0 and -6",
+      "-6 และ 0": "-6 and 0",
+      "0 และ 6": "0 and 6",
+      "-6 และ -6": "-6 and -6",
+      "เขียน -6i เป็น 0 - 6i ดังนั้นส่วนจริงเป็น 0 และสัมประสิทธิ์ส่วนจินตภาพเป็น -6": "Write -6i as 0 - 6i. The real part is 0 and the imaginary coefficient is -6.",
+      "i² มีค่าเท่ากับข้อใด?": "What is the value of i²?",
+      "ตามนิยามของหน่วยจินตภาพ i² = -1": "By definition of the imaginary unit, i² = -1.",
+      "i³ มีค่าเท่ากับข้อใด?": "What is the value of i³?",
+      "i³ = i² × i = (-1)i = -i": "i³ = i² × i = (-1)i = -i.",
+      "i¹² มีค่าเท่ากับข้อใด?": "What is the value of i¹²?",
+      "กำลังของ i วนซ้ำทุก 4 ขั้น และ 12 หาร 4 ลงตัว จึง i¹² = (i⁴)³ = 1": "Powers of i repeat every 4 steps. Since 12 is divisible by 4, i¹² = (i⁴)³ = 1.",
+      "i²⁷ มีค่าเท่ากับข้อใด?": "What is the value of i²⁷?",
+      "27 หารด้วย 4 เหลือเศษ 3 จึง i²⁷ = i³ = -i": "27 divided by 4 leaves a remainder of 3, so i²⁷ = i³ = -i.",
+      "ถ้า z = 9 + 0i ข้อใดถูกต้อง?": "If z = 9 + 0i, which statement is correct?",
+      "Re(z) = 9, Im(z) = 0": "Re(z) = 9, Im(z) = 0",
+      "Re(z) = 0, Im(z) = 9": "Re(z) = 0, Im(z) = 9",
+      "Re(z) = 9, Im(z) = 9": "Re(z) = 9, Im(z) = 9",
+      "Re(z) = -9, Im(z) = 0": "Re(z) = -9, Im(z) = 0",
+      "เทียบ z = a + bi จะได้ a = 9 และ b = 0 จึง Re(z) = 9 และ Im(z) = 0": "Compare with z = a + bi: a = 9 and b = 0, so Re(z) = 9 and Im(z) = 0.",
+      "ถ้า 2 + xi = 2 + 5i แล้ว x เท่ากับเท่าไร?": "If 2 + xi = 2 + 5i, what is x?",
+      "จำนวนเชิงซ้อนที่เท่ากันต้องมีสัมประสิทธิ์ของ i เท่ากัน จึงได้ x = 5": "Equal complex numbers have equal coefficients of i, so x = 5.",
+      "ถ้า z = -3 + 4i ส่วนจริงของ z เท่ากับเท่าไร?": "If z = -3 + 4i, what is the real part of z?",
+      "เทียบกับ z = a + bi จะได้ a = -3 ดังนั้น Re(z) = -3": "Compare with z = a + bi: a = -3, so Re(z) = -3.",
+      "ถ้า z = 4 - 7i สัมประสิทธิ์ของ i เท่ากับเท่าไร?": "If z = 4 - 7i, what is the coefficient of i?",
+      "ลองหาค่า i²³ ดูสิ": "Find the value of i²³.",
+      "23 หาร 4 เหลือเศษ 3 จึงได้ i²³ = i³ = -i": "23 divided by 4 leaves a remainder of 3, so i²³ = i³ = -i.",
+      "ถ้า (2x - 1) + (y + 3)i = 5 - 2i ค่า x เท่ากับเท่าไร?": "If (2x - 1) + (y + 3)i = 5 - 2i, what is x?",
+      "เทียบส่วนจริง 2x - 1 = 5 จึงได้ 2x = 6 และ x = 3": "Compare the real parts: 2x - 1 = 5, so 2x = 6 and x = 3.",
+      "ถ้า z = 6 - 2i ส่วนจริงของ z เป็นเท่าไร?": "If z = 6 - 2i, what is the real part of z?",
+      "ส่วนจริงคือจำนวนที่ไม่มี i ดังนั้น Re(z) = 6": "The real part is the term without i, so Re(z) = 6.",
+      "ถ้า z = -8 - 6i ค่า Im(z) เป็นเท่าไร?": "If z = -8 - 6i, what is Im(z)?",
+      "Im(z) คือสัมประสิทธิ์ของ i จึงได้ Im(z) = -6": "Im(z) is the coefficient of i, so Im(z) = -6.",
+      "เขียน 7 ให้อยู่ในรูป a + bi แล้วส่วนจินตภาพเป็นเท่าไร?": "Write 7 in the form a + bi. What is its imaginary part?",
+      "เขียน 7 เป็น 7 + 0i จึงมีส่วนจินตภาพเท่ากับ 0": "Write 7 as 7 + 0i, so its imaginary part is 0.",
+      "ถ้า z = 2 + 5i จุดของ z บนระนาบเชิงซ้อนคือจุดใด?": "If z = 2 + 5i, which point represents z on the complex plane?",
+      "ส่วนจริงเป็น 2 และส่วนจินตภาพเป็น 5 จึงแทนจุด (2, 5)": "The real part is 2 and the imaginary part is 5, so z is represented by the point (2, 5).",
+      "ลองหาค่า i⁶ ดูสิ": "Find the value of i⁶.",
+      "i⁶ = i⁴ × i² = 1 × (-1) = -1": "i⁶ = i⁴ × i² = 1 × (-1) = -1.",
+      "ถ้า (x - 4) + 2i = 3 + 2i แล้ว x เท่ากับเท่าไร?": "If (x - 4) + 2i = 3 + 2i, what is x?",
+      "เทียบส่วนจริง x - 4 = 3 จึงได้ x = 7": "Compare the real parts: x - 4 = 3, so x = 7.",
+      "ถ้า (2x + 1) - 3i = 9 - 3i แล้ว x เท่ากับเท่าไร?": "If (2x + 1) - 3i = 9 - 3i, what is x?",
+      "เทียบส่วนจริง 2x + 1 = 9 จึงได้ x = 4": "Compare the real parts: 2x + 1 = 9, so x = 4.",
+      "ถ้า 5 + (y - 2)i = 5 + 6i แล้ว y เท่ากับเท่าไร?": "If 5 + (y - 2)i = 5 + 6i, what is y?",
+      "เทียบสัมประสิทธิ์ของ i: y - 2 = 6 จึงได้ y = 8": "Compare the coefficients of i: y - 2 = 6, so y = 8.",
+      "ถ้า 4 + yi = 4 - 9i แล้ว y เป็นเท่าไร?": "If 4 + yi = 4 - 9i, what is y?",
+      "เทียบสัมประสิทธิ์ของ i จึงได้ y = -9": "Compare the coefficients of i, so y = -9.",
+      "ถ้า z = -2 + 11i จุดของ z บนระนาบเชิงซ้อนอยู่ที่ใด?": "If z = -2 + 11i, where is z located on the complex plane?",
+      "แกนนอนแทนส่วนจริง -2 และแกนตั้งแทนส่วนจินตภาพ 11 จึงเป็นจุด (-2, 11)": "The horizontal axis represents the real part, -2, and the vertical axis represents the imaginary part, 11. So the point is (-2, 11).",
+      "ถ้า a = 4 และ b = 7 จะเขียน z = a + bi ได้เป็นเท่าไร?": "If a = 4 and b = 7, how can z = a + bi be written?",
+      "แทน a = 4 และ b = 7 ใน z = a + bi จะได้ z = 4 + 7i": "Substitute a = 4 and b = 7 into z = a + bi to get z = 4 + 7i.",
+      "ลองบวก (3 - 2i) กับ (1 + 5i) ดู ผลลัพธ์เป็นเท่าไร?": "What is (3 - 2i) + (1 + 5i)?",
+      "รวมส่วนจริง 3 + 1 = 4 และส่วนจินตภาพ -2 + 5 = 3 จึงได้ 4 + 3i": "Add the real parts: 3 + 1 = 4. Add the imaginary parts: -2 + 5 = 3. The result is 4 + 3i.",
+      "ลองเขียน -1 + √3i ให้อยู่ในรูปเชิงขั้วดูสิ": "Write -1 + √3i in polar form.",
+      "r = √(1 + 3) = 2 และจุด (-1, √3) อยู่จตุภาค II จึงมีมุม 120°": "r = √(1 + 3) = 2. The point (-1, √3) is in quadrant II, so its angle is 120°.",
+      "รากที่สองค่าหนึ่งของ 3 + 4i คืออะไร?": "What is one square root of 3 + 4i?",
+      "ตรวจสอบได้ว่า (2 + i)² = 4 + 4i + i² = 3 + 4i": "Check: (2 + i)² = 4 + 4i + i² = 3 + 4i.",
+      "สังยุคของ -5 + 12i คือจำนวนใด?": "What is the conjugate of -5 + 12i?",
+      "การหาสังยุคเปลี่ยนเครื่องหมายหน้าพจน์ i จาก +12i เป็น -12i": "To find the conjugate, change the sign of the i-term from +12i to -12i.",
+      "โมดูลัสของ 3 + 4i มีค่าเท่าไร?": "What is the modulus of 3 + 4i?",
+      "|z| = √(3² + 4²) = √25 = 5": "|z| = √(3² + 4²) = √25 = 5.",
+      "ถ้า z = 1 - i มุมหลัก θ ของ z เป็นเท่าไร?": "If z = 1 - i, what is its principal angle θ?",
+      "จุด (1, -1) อยู่จตุภาค IV โดยมีมุมอ้างอิง 45° จึงได้มุมหลัก 360° - 45° = 315°": "The point (1, -1) is in quadrant IV with a reference angle of 45°, so the principal angle is 360° - 45° = 315°.",
+      "ลองใช้ทฤษฎีบทเดอมัวฟวร์หา [2(cos 30° + i sin 30°)]³ ดูสิ": "Use De Moivre's theorem to find [2(cos 30° + i sin 30°)]³.",
+      "ใช้เดอมัวฟวร์: 2³[cos(3 × 30°) + i sin(3 × 30°)] = 8(cos 90° + i sin 90°) = 8i": "By De Moivre's theorem: 2³[cos(3 × 30°) + i sin(3 × 30°)] = 8(cos 90° + i sin 90°) = 8i.",
+      "รากที่สองของ -9 มีค่าอะไรบ้าง?": "What are the square roots of -9?",
+      "(3i)² = 9i² = -9 และ (-3i)² = -9 จึงได้ราก ±3i": "(3i)² = 9i² = -9 and (-3i)² = -9, so the roots are ±3i.",
+      "ลองแก้สมการ z² + 4z + 13 = 0 ดูสิ": "Solve the equation z² + 4z + 13 = 0.",
+      "สูตรกำลังสองให้ z = [-4 ± √(16 - 52)]/2 = [-4 ± 6i]/2 = -2 ± 3i": "The quadratic formula gives z = [-4 ± √(16 - 52)]/2 = [-4 ± 6i]/2 = -2 ± 3i.",
+      "คะแนน": "Score",
+      "ตอบถูก 0 จาก 15 ข้อ": "Correct 0 of 15",
+      "คะแนน 0": "Score 0",
+      "ข้อ 1 จาก 10": "Question 1 of 10",
+      "ข้อ": "Question",
+      "ตอบถูก": "Correct",
+      "จาก": "of",
+      "ยังไม่ใช่ข้อนี้นะ ลองดูวิธีคิด แล้วค่อยไปต่อ": "Not quite. Review the solution, then continue.",
+      "ถูกต้องเลย! ดูวิธีคิด แล้วค่อยไปข้อต่อไป": "Correct! Review the solution, then move on.",
+      "เลือกคำตอบก่อนนะ": "Choose an answer first",
+      "ดูผลกันเลย →": "See your results →",
+      "ไปข้อต่อไป →": "Next question →",
+      "เก่งมาก ตอบถูกแล้ว! ลองดูวิธีคิด:": "Great job, that's correct! Here's how to solve it:",
+      "ข้อนี้ยังไม่ถูกนะ คำตอบคือ": "Not quite. The correct answer is",
+      "ดูคะแนนกัน →": "See your score →",
+      "ไปข้อต่อไป →": "Next question →",
+      "ข้อถัดไป": "Next question",
+      "ครบ 10 ข้อแล้ว!": "You finished all 10 questions!",
+      "เลือกบทเรียนอื่น": "Choose another lesson",
+      "กลับหน้าก่อน": "Go back",
+      "ลองหัวข้อนี้อีกครั้ง": "Try this topic again"
+    };
+    let currentLanguage = localStorage.getItem("mathweb-language") === "en" ? "en" : "th";
+    const originalTextNodes = new WeakMap();
+    const originalAttributes = new WeakMap();
+
+    const normalizedEnglishText = Object.fromEntries(
+      Object.entries(englishText).map(([thai, english]) => [thai.trim().replace(/\s+/g, " "), english])
+    );
+
+    function normalizeTranslationKey(value) {
+      return value.trim().replace(/\s+/g, " ");
+    }
+
+    const thaiMathPhrases = [
+      ["ดู ผลลัพธ์เป็นเท่าไร", "?"],
+      ["ดู ได้คำตอบเท่าไร", "?"],
+      ["รากที่สองค่าหนึ่งของ", "one square root of"],
+      ["รากที่สองทั้งหมดของ", "all square roots of"],
+      ["รากที่สองของ", "square roots of"],
+      ["ลองใช้ทฤษฎีบทเดอมัวฟวร์หา", "Use De Moivre's theorem to find"],
+      ["ลองแก้สมการ", "Solve the equation"],
+      ["ลองบวก", "Find the sum of"],
+      ["ลองคูณ", "Find the product of"],
+      ["ลองหาร", "Find the quotient of"],
+      ["ลองเขียน", "Write"],
+      ["โมดูลัสของ", "The modulus of"],
+      ["สังยุคของ", "The conjugate of"],
+      ["ผลคูณของ", "The product of"],
+      ["ผลหารของ", "The quotient of"],
+      ["ผลลัพธ์ของ", "The result of"],
+      ["กับ", "and"],
+      ["หนึ่งของ", "one of"],
+      ["ในช่วง", "in the range"],
+      ["คืออะไรบ้าง", "what are"],
+      ["คืออะไร", "what is"],
+      ["ได้อย่างไร", "how can it be written"],
+      ["เป็นอะไร", "what is"],
+      ["ผลลัพธ์เป็นเท่าไร", "what is the result"],
+      ["สัมประสิทธิ์ของ i", "coefficient of i"],
+      ["ส่วนจริงของ", "real part of"],
+      ["ส่วนจินตภาพของ", "imaginary part of"],
+      ["มีค่าเท่ากับเท่าไร", "what is the value of"],
+      ["เท่ากับเท่าไร", "what is"],
+      ["เป็นเท่าไร", "what is"],
+      ["คือเท่าไร", "what is"],
+      ["คือข้อใด", "which is correct"],
+      ["จุดใด", "which point"],
+      ["อยู่ที่ใด", "where is it located"],
+      ["จตุภาคที่ ", "quadrant "],
+      ["รูป a + bi", "the form a + bi"],
+      ["ให้อยู่ในรูป", "in the form"],
+      ["ลองหาค่า", "find the value of"],
+      ["ลองหา", "find"],
+      ["ดูสิ", ""],
+      ["สัมประสิทธิ์ส่วนจินตภาพ", "imaginary coefficient"],
+      ["ส่วนจินตภาพ", "imaginary part"],
+      ["ส่วนจริง", "real part"],
+      ["จำนวนเชิงซ้อน", "complex number"],
+      ["รูปเชิงขั้ว", "polar form"],
+      ["ระนาบเชิงซ้อน", "complex plane"],
+      ["สังยุค", "conjugate"],
+      ["โมดูลัส", "modulus"],
+      ["สมการกำลังสอง", "quadratic equation"],
+      ["สมการพหุนาม", "polynomial equation"],
+      ["รากที่สอง", "square root"],
+      ["รากที่สาม", "cube root"],
+      ["รากที่สี่", "fourth root"],
+      ["จำนวนจริง", "real number"],
+      ["จำนวนจินตภาพ", "imaginary number"],
+      ["ทฤษฎีบทพีทาโกรัส", "Pythagorean theorem"],
+      ["ทฤษฎีบทเดอมัวฟวร์", "De Moivre's theorem"],
+      ["เส้นรอบรูป", "perimeter"],
+      ["เส้นผ่านศูนย์กลาง", "diameter"],
+      ["พื้นที่", "area"],
+      ["ปริมาตร", "volume"],
+      ["สามเหลี่ยมมุมฉาก", "right triangle"],
+      ["สี่เหลี่ยมผืนผ้า", "rectangle"],
+      ["สี่เหลี่ยมจัตุรัส", "square"],
+      ["วงกลม", "circle"],
+      ["จตุภาค", "quadrant"],
+      ["แกนจริงบวก", "positive real axis"],
+      ["แกนจินตภาพบวก", "positive imaginary axis"],
+      ["แกนจริงลบ", "negative real axis"],
+      ["แกนจินตภาพลบ", "negative imaginary axis"],
+      ["ผลรวม", "sum"],
+      ["ผลคูณ", "product"],
+      ["ผลหาร", "quotient"],
+      ["ผลลัพธ์", "result"],
+      ["จำนวนเต็มบวก", "positive integer"],
+      ["จำนวนเต็มไม่ลบ", "non-negative integer"],
+      ["มุมหลัก", "principal angle"],
+      ["มุมอ้างอิง", "reference angle"],
+      ["ส่วนประกอบ", "components"],
+      ["มุมภายใน", "interior angle"],
+      ["มุมเสริม", "supplementary angle"],
+      ["กว้าง", "width"],
+      ["ยาว", "length"],
+      ["สูง", "height"],
+      ["ฐาน", "base"],
+      ["รัศมี", "radius"],
+      ["ลูกบาศก์เซนติเมตร", "cubic centimeters"],
+      ["ตารางเซนติเมตร", "square centimeters"],
+      ["ตร.ซม.", "sq. cm"],
+      ["ลบ.ซม.", "cu. cm"],
+      ["เซนติเมตร", "centimeters"],
+      ["ซม.", "cm"],
+      ["กี่", "how many"],
+      ["เท่าไร", "how much"],
+      ["เท่าไหร่", "how much"],
+      ["ข้อใด", "which option"],
+      ["ตามลำดับ", "respectively"],
+      ["ดังนั้น", "therefore"],
+      ["จึงได้", "so"],
+      ["เท่ากับ", "equals"],
+      ["มีค่า", "has the value"],
+      ["ค่า", "value"],
+      ["คือ", "is"],
+      ["ถ้า", "if"],
+      ["เมื่อ", "when"],
+      ["แล้ว", "then"],
+      ["และ", "and"],
+      ["หรือ", "or"],
+      ["ลอง", "try"],
+      ["เขียน", "write"],
+      ["หา", "find"],
+      ["คำนวณ", "calculate"],
+      ["ใช้", "use"],
+      ["เทียบ", "compare"],
+      ["รวม", "total"],
+      ["ทั้งหมด", "all"],
+      ["จำนวน", "number"],
+      ["จุด", "point"],
+      ["เครื่องหมาย", "sign"],
+      ["เป็น", "is"],
+      ["บวก", "add"],
+      ["ลบ", "subtract"],
+      ["คูณ", "multiply"],
+      ["หาร", "divide"],
+      ["เศษ", "remainder"],
+      ["เหลือ", "left"],
+      ["เท่ากัน", "are equal"],
+      ["ถูกต้อง", "correct"],
+      ["ไม่ถูก", "incorrect"],
+      ["โดย", "where"],
+      ["ถึง", "to"],
+      ["จาก", "from"]
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    function translateMathText(text) {
+      if (currentLanguage !== "en") return text;
+      let translated = text;
+      thaiMathPhrases.forEach(([source, target]) => {
+        translated = translated.replaceAll(source, ` ${target} `);
+      });
+      return translated
+        .replace(/\s+([,?.!;:])/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function translateNodeValue(value) {
+      const trimmed = value.trim();
+      const translated = normalizedEnglishText[normalizeTranslationKey(trimmed)];
+      if (!translated) return value;
+      const leading = value.slice(0, value.indexOf(trimmed));
+      const trailing = value.slice(value.indexOf(trimmed) + trimmed.length);
+      return `${leading}${translated}${trailing}`;
+    }
+
+    function applyStaticTranslations() {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          return node.parentElement.closest("script, style")
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+        const original = originalTextNodes.get(node);
+        node.nodeValue = currentLanguage === "en" ? translateNodeValue(original) : original;
+      }
+
+      document.querySelectorAll("[aria-label], [placeholder], [title]").forEach((element) => {
+        const attributes = ["aria-label", "placeholder", "title"];
+        attributes.forEach((attribute) => {
+          if (!element.hasAttribute(attribute)) return;
+          let originals = originalAttributes.get(element);
+          if (!originals) {
+            originals = {};
+            originalAttributes.set(element, originals);
+          }
+          if (!(attribute in originals)) originals[attribute] = element.getAttribute(attribute);
+          const original = originals[attribute];
+          element.setAttribute(attribute, currentLanguage === "en" ? (englishText[original] || original) : original);
+        });
+      });
+
+      document.documentElement.lang = currentLanguage;
+      document.title = currentLanguage === "en"
+        ? englishText["MathBloom — คณิตเข้าใจง่าย ฝึกได้ทุกวัน"]
+        : "MathBloom — คณิตเข้าใจง่าย ฝึกได้ทุกวัน";
+      document.querySelector('meta[name="description"]').content = currentLanguage === "en"
+        ? "Learn complex numbers step by step with examples, exercises, and mini-games with worked solutions."
+        : "ค่อย ๆ เรียนรู้จำนวนเชิงซ้อน พร้อมตัวอย่าง แบบฝึกหัด และมินิเกมที่มีเฉลยวิธีคิด";
+      languageToggle.textContent = currentLanguage === "en" ? "ไทย" : "English";
+      languageToggle.setAttribute("aria-label", currentLanguage === "en" ? "Switch to Thai" : "เปลี่ยนเป็นภาษาอังกฤษ");
+      refreshDynamicLanguage();
+    }
+
+    function localized(text) {
+      return currentLanguage === "en"
+        ? (normalizedEnglishText[normalizeTranslationKey(text)] || translateMathText(text))
+        : text;
+    }
+
+    function setMatchStatus(thai, english) {
+      matchStatus.dataset.thText = thai;
+      matchStatus.textContent = currentLanguage === "en" ? english : thai;
+    }
+
+    function refreshDynamicLanguage() {
+      if (currentTopic) {
+        const topic = questionSets[currentTopic];
+        const question = topic.questions[questionIndex];
+        quizTopic.textContent = localized(topic.title);
+        quizCount.textContent = currentLanguage === "en"
+          ? `Question ${questionIndex + 1} of ${topic.questions.length}`
+          : `ข้อ ${questionIndex + 1} จาก ${topic.questions.length}`;
+        quizScore.textContent = currentLanguage === "en" ? `Score ${score}` : `คะแนน ${score}`;
+        quizQuestion.textContent = localized(question.prompt);
+        Array.from(quizOptions.children).forEach((button, index) => {
+          const label = currentLanguage === "en" ? ["A", "B", "C", "D"][index] : ["ก", "ข", "ค", "ง"][index];
+          const choice = question.choices[button.dataset.choiceIndex];
+          button.textContent = `${label}. ${localized(choice)}`;
+        });
+        practiceTitle.textContent = localized(topic.title);
+        practiceDescription.textContent = currentLanguage === "en"
+          ? `Try all 10 questions on ${localized(topic.title)}. Don't worry if you get one wrong; every question includes a solution.`
+          : `มาลองทำโจทย์เรื่อง${topic.title} ทั้ง 10 ข้อกัน ตอบผิดก็ไม่เป็นไร มีวิธีคิดให้ดูทุกข้อ`;
+        if (answered) {
+          const correctAnswer = localized(question.choices[question.answer]);
+          const explanation = localized(question.explanation);
+          quizFeedback.textContent = currentLanguage === "en"
+            ? (Number(quizOptions.children[currentCorrectPosition].dataset.choiceIndex) === question.answer
+              ? `Correct! Here's how to solve it: ${explanation}`
+              : `Not quite. The correct answer is ${correctAnswer}. Here's how to solve it: ${explanation}`)
+            : (Number(quizOptions.children[currentCorrectPosition].dataset.choiceIndex) === question.answer
+              ? `เก่งมาก ตอบถูกแล้ว! ลองดูวิธีคิด: ${explanation}`
+              : `ข้อนี้ยังไม่ถูกนะ คำตอบคือ ${correctAnswer} ลองดูวิธีคิด: ${explanation}`);
+          quizNext.textContent = currentLanguage === "en"
+            ? (questionIndex === topic.questions.length - 1 ? "See your score →" : "Next question →")
+            : (questionIndex === topic.questions.length - 1 ? "ดูคะแนนกัน →" : "ไปข้อต่อไป →");
+        }
+        if (!quizResult.hidden) {
+          quizResultTitle.textContent = currentLanguage === "en"
+            ? `You scored ${score} out of ${topic.questions.length}`
+            : `ได้ ${score} จาก ${topic.questions.length} คะแนน`;
+          quizResultCopy.textContent = currentLanguage === "en"
+            ? (score === topic.questions.length
+              ? `Excellent! You got all 10 questions on ${localized(topic.title)} correct.`
+              : `You've completed all 10 questions on ${localized(topic.title)}. Review the solutions and try again anytime.`)
+            : (score === topic.questions.length
+              ? `ยอดเยี่ยม! ตอบถูกครบทั้ง 10 ข้อในเรื่อง${topic.title}เลย`
+              : `ทำโจทย์เรื่อง${topic.title}ครบแล้ว ลองทบทวนวิธีคิด แล้วกลับมาลองใหม่ได้เสมอ`);
+        }
+      }
+
+      if (activeMatchTopic) {
+        updateMatchTopicProgress();
+        const game = matchingGames[activeMatchTopic];
+        matchTopicTitle.textContent = localized(game.title);
+        matchScore.textContent = currentLanguage === "en"
+          ? `Correct ${matchedPairIds.size} of ${game.pairs.length}`
+          : `ตอบถูก ${matchedPairIds.size} จาก ${game.pairs.length} ข้อ`;
+        matchStatus.textContent = localized(
+          matchStatus.dataset.thText || "เลือกคำตอบที่คิดว่าถูกได้เลย"
+        );
+        Array.from(matchAnswerOptions.children).forEach((option, index) => {
+          const label = currentLanguage === "en" ? ["A", "B", "C", "D"][index] : ["ก", "ข", "ค", "ง"][index];
+          option.textContent = `${label}. ${localized(option.dataset.answer)}`;
+        });
+        if (!matchComplete.hidden) {
+          finishMatchingGame(game);
+        } else if (matchQuestionIndex < game.pairs.length) {
+          const question = game.pairs[matchQuestionIndex];
+          matchQuestionCount.textContent = currentLanguage === "en"
+            ? `Question ${matchQuestionIndex + 1} of ${game.pairs.length}`
+            : `ข้อ ${matchQuestionIndex + 1} จาก ${game.pairs.length}`;
+          matchQuestionPrompt.textContent = localized(question.prompt);
+          if (matchAnswered) matchExplanationText.textContent = localized(question.explanation);
+          matchNext.textContent = matchAnswered
+            ? (currentLanguage === "en"
+              ? (matchQuestionIndex === game.pairs.length - 1 ? "See your results →" : "Next question →")
+              : (matchQuestionIndex === game.pairs.length - 1 ? "ดูผลกันเลย →" : "ไปข้อต่อไป →"))
+            : (currentLanguage === "en" ? "Choose an answer first" : "เลือกคำตอบก่อนนะ");
+        }
+      }
+    }
+
+    languageToggle.addEventListener("click", () => {
+      currentLanguage = currentLanguage === "en" ? "th" : "en";
+      localStorage.setItem("mathweb-language", currentLanguage);
+      applyStaticTranslations();
+    });
+
+    const themeToggle = document.querySelector(".theme-toggle");
+    const themeIcon = document.querySelector(".theme-icon");
+    const themeLabel = document.querySelector(".theme-label");
+
+    function setTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#241423" : "#fff9fd";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "เปิดโหมดสว่าง" : "เปิดโหมดมืด");
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      themeLabel.textContent = isDark ? "โหมดสว่าง" : "โหมดมืด";
+    }
+
+    const savedTheme = localStorage.getItem("mathweb-theme-v3");
+    setTheme(savedTheme === "dark" ? "dark" : "light");
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      localStorage.setItem("mathweb-theme-v3", nextTheme);
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
+    });
+
+    nav.querySelectorAll("a, button").forEach((control) => {
+      control.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "เปิดเมนู");
+      });
+    });
+
+    const questionSets = {
+      arithmetic: {
+        title: "เลขและการคำนวณ",
+        questions: [
+          { prompt: "248 + 175 ได้เท่าไร?", choices: ["413", "423", "433", "443"], answer: 1, explanation: "แยก 175 เป็น 100 + 75: 248 + 100 = 348 แล้ว 348 + 75 = 423" },
+          { prompt: "700 - 286 ได้เท่าไร?", choices: ["404", "414", "424", "514"], answer: 1, explanation: "ลบทีละส่วน: 700 - 200 = 500, 500 - 80 = 420 และ 420 - 6 = 414" },
+          { prompt: "24 × 15 ได้เท่าไร?", choices: ["240", "340", "360", "380"], answer: 2, explanation: "เขียน 15 เป็น 10 + 5: 24 × 15 = 24 × 10 + 24 × 5 = 240 + 120 = 360" },
+          { prompt: "864 ÷ 12 ได้เท่าไร?", choices: ["62", "72", "82", "74"], answer: 1, explanation: "12 × 70 = 840 เหลือ 24 และ 24 ÷ 12 = 2 ดังนั้น 864 ÷ 12 = 70 + 2 = 72" },
+          { prompt: "3/4 + 1/8 ได้เท่าไร?", choices: ["4/12", "5/8", "7/8", "1"], answer: 2, explanation: "ทำส่วนให้เท่ากัน: 3/4 = 6/8 แล้ว 6/8 + 1/8 = 7/8" },
+          { prompt: "2.5 × 4 ได้เท่าไร?", choices: ["10", "9", "8", "12"], answer: 0, explanation: "2.5 × 4 คือ 2.5 บวกกัน 4 ครั้ง: 2.5 + 2.5 + 2.5 + 2.5 = 10" },
+          { prompt: "15% ของ 200 เท่ากับเท่าไร?", choices: ["15", "30", "35", "40"], answer: 1, explanation: "10% ของ 200 คือ 20 และ 5% คือครึ่งหนึ่งของ 10% หรือ 10 ดังนั้น 15% = 20 + 10 = 30" },
+          { prompt: "ลูกบอลสีแดงและสีน้ำเงินมีอัตราส่วน 3:5 รวม 32 ลูก มีสีน้ำเงินกี่ลูก?", choices: ["12", "15", "18", "20"], answer: 3, explanation: "รวมอัตราส่วนเป็น 3 + 5 = 8 ส่วน แต่ละส่วนมี 32 ÷ 8 = 4 ลูก สีน้ำเงินมี 5 ส่วน จึงเป็น 5 × 4 = 20 ลูก" },
+          { prompt: "ค่าเฉลี่ยของ 6, 8, 10 และ 12 คือเท่าไร?", choices: ["8", "8.5", "9", "10"], answer: 2, explanation: "บวกข้อมูลทั้งหมดได้ 6 + 8 + 10 + 12 = 36 แล้วหารด้วยจำนวนข้อมูล 4 ค่า: 36 ÷ 4 = 9" },
+          { prompt: "24 ÷ (3 × 2) + 5 ได้เท่าไร?", choices: ["7", "9", "13", "17"], answer: 1, explanation: "ทำในวงเล็บก่อน: 3 × 2 = 6 จากนั้น 24 ÷ 6 = 4 แล้ว 4 + 5 = 9" }
+        ]
+      },
+      geometry: {
+        title: "เรขาคณิตรอบตัว",
+        questions: [
+          { prompt: "สามเหลี่ยมมีมุม 50° และ 60° มุมที่เหลือมีขนาดเท่าไร?", choices: ["70°", "80°", "90°", "110°"], answer: 0, explanation: "ผลรวมมุมภายในสามเหลี่ยมเท่ากับ 180° ดังนั้นมุมที่เหลือคือ 180° - 50° - 60° = 70°" },
+          { prompt: "สี่เหลี่ยมผืนผ้ากว้าง 5 ซม. ยาว 8 ซม. มีพื้นที่เท่าไร?", choices: ["13 ตร.ซม.", "26 ตร.ซม.", "40 ตร.ซม.", "80 ตร.ซม."], answer: 2, explanation: "พื้นที่สี่เหลี่ยมผืนผ้า = กว้าง × ยาว = 5 × 8 = 40 ตารางเซนติเมตร" },
+          { prompt: "สี่เหลี่ยมจัตุรัสด้านละ 7 ซม. มีเส้นรอบรูปเท่าไร?", choices: ["14 ซม.", "28 ซม.", "49 ซม.", "56 ซม."], answer: 1, explanation: "สี่เหลี่ยมจัตุรัสมี 4 ด้านยาวเท่ากัน เส้นรอบรูป = 4 × 7 = 28 เซนติเมตร" },
+          { prompt: "วงกลมเส้นผ่านศูนย์กลาง 14 ซม. มีความยาวรอบวงเท่าไร? (ใช้ π = 22/7)", choices: ["44 ซม.", "88 ซม.", "154 ซม.", "22 ซม."], answer: 0, explanation: "ความยาวรอบวง = π × เส้นผ่านศูนย์กลาง = (22/7) × 14 = 44 เซนติเมตร" },
+          { prompt: "สี่เหลี่ยมด้านขนานมีฐาน 9 ซม. และสูง 4 ซม. มีพื้นที่เท่าไร?", choices: ["13 ตร.ซม.", "26 ตร.ซม.", "36 ตร.ซม.", "72 ตร.ซม."], answer: 2, explanation: "พื้นที่สี่เหลี่ยมด้านขนาน = ฐาน × สูง = 9 × 4 = 36 ตารางเซนติเมตร" },
+          { prompt: "สามเหลี่ยมมีฐาน 10 ซม. และสูง 6 ซม. มีพื้นที่เท่าไร?", choices: ["16 ตร.ซม.", "30 ตร.ซม.", "60 ตร.ซม.", "36 ตร.ซม."], answer: 1, explanation: "พื้นที่สามเหลี่ยม = 1/2 × ฐาน × สูง = 1/2 × 10 × 6 = 30 ตารางเซนติเมตร" },
+          { prompt: "มุมเสริมของมุม 125° มีขนาดเท่าไร?", choices: ["45°", "50°", "65°", "55°"], answer: 3, explanation: "มุมสองมุมที่เป็นมุมเสริมรวมกันได้ 180° ดังนั้นมุมที่ต้องการคือ 180° - 125° = 55°" },
+          { prompt: "กล่องทรงสี่เหลี่ยมมุมฉากกว้าง 4 ซม. ยาว 3 ซม. สูง 5 ซม. มีปริมาตรเท่าไร?", choices: ["12 ลบ.ซม.", "60 ลบ.ซม.", "20 ลบ.ซม.", "47 ลบ.ซม."], answer: 1, explanation: "ปริมาตรทรงสี่เหลี่ยมมุมฉาก = กว้าง × ยาว × สูง = 4 × 3 × 5 = 60 ลูกบาศก์เซนติเมตร" },
+          { prompt: "สามเหลี่ยมมุมฉากมีด้านประกอบมุมฉากยาว 6 และ 8 ซม. ด้านตรงข้ามมุมฉากยาวเท่าไร?", choices: ["9 ซม.", "12 ซม.", "10 ซม.", "14 ซม."], answer: 2, explanation: "ใช้ทฤษฎีพีทาโกรัส: ด้านตรงข้ามมุมฉาก² = 6² + 8² = 36 + 64 = 100 จึงมีความยาว √100 = 10 เซนติเมตร" },
+          { prompt: "วงกลมรัศมี 7 ซม. มีพื้นที่เท่าไร? (ใช้ π = 22/7)", choices: ["154 ตร.ซม.", "44 ตร.ซม.", "49 ตร.ซม.", "308 ตร.ซม."], answer: 0, explanation: "พื้นที่วงกลม = πr² = (22/7) × 7² = (22/7) × 49 = 154 ตารางเซนติเมตร" }
+        ]
+      },
+      "complex-meaning": {
+        title: "ความหมายและโครงสร้างของจำนวนเชิงซ้อน",
+        questions: [
+          { prompt: "ถ้า z = -3 + 4i แล้ว Re(z) และ Im(z) คือเท่าไร?", choices: ["-3 และ 4", "4 และ -3", "-3 และ -4", "3 และ 4"], answer: 0, explanation: "เทียบกับ z = a + bi จะได้ a = -3 และ b = 4 ดังนั้น Re(z) = -3 และ Im(z) = 4" },
+          { prompt: "ถ้า z = 4 - 7i ค่า Im(z) คือข้อใด?", choices: ["4", "-7", "-7i", "7"], answer: 1, explanation: "Im(z) คือสัมประสิทธิ์ของ i ไม่ใช่ทั้งพจน์ จึงได้ Im(z) = -7" },
+          { prompt: "ถ้า (x + 2) + 3yi = 5 - 6i แล้ว x และ y เท่ากับเท่าไร?", choices: ["x = 3, y = -2", "x = 7, y = 2", "x = 3, y = 2", "x = -3, y = -2"], answer: 0, explanation: "เทียบส่วนจริง x + 2 = 5 จึง x = 3; เทียบสัมประสิทธิ์ของ i คือ 3y = -6 จึง y = -2" },
+          { prompt: "จำนวน z = -6i มีส่วนจริงและสัมประสิทธิ์ส่วนจินตภาพเท่าไร?", choices: ["0 และ -6", "-6 และ 0", "0 และ 6", "-6 และ -6"], answer: 0, explanation: "เขียน -6i เป็น 0 - 6i ดังนั้นส่วนจริงเป็น 0 และสัมประสิทธิ์ส่วนจินตภาพเป็น -6" },
+          { prompt: "i² มีค่าเท่ากับข้อใด?", choices: ["1", "-1", "i", "-i"], answer: 1, explanation: "ตามนิยามของหน่วยจินตภาพ i² = -1" },
+          { prompt: "i³ มีค่าเท่ากับข้อใด?", choices: ["i", "-i", "1", "-1"], answer: 1, explanation: "i³ = i² × i = (-1)i = -i" },
+          { prompt: "i¹² มีค่าเท่ากับข้อใด?", choices: ["1", "-1", "i", "-i"], answer: 0, explanation: "กำลังของ i วนซ้ำทุก 4 ขั้น และ 12 หาร 4 ลงตัว จึง i¹² = (i⁴)³ = 1" },
+          { prompt: "i²⁷ มีค่าเท่ากับข้อใด?", choices: ["i", "-i", "1", "-1"], answer: 1, explanation: "27 หารด้วย 4 เหลือเศษ 3 จึง i²⁷ = i³ = -i" },
+          { prompt: "ถ้า z = 9 + 0i ข้อใดถูกต้อง?", choices: ["Re(z) = 9, Im(z) = 0", "Re(z) = 0, Im(z) = 9", "Re(z) = 9, Im(z) = 9", "Re(z) = -9, Im(z) = 0"], answer: 0, explanation: "เทียบ z = a + bi จะได้ a = 9 และ b = 0 จึง Re(z) = 9 และ Im(z) = 0" },
+          { prompt: "ถ้า 2 + xi = 2 + 5i แล้ว x เท่ากับเท่าไร?", choices: ["2", "5", "-2", "-5"], answer: 1, explanation: "จำนวนเชิงซ้อนที่เท่ากันต้องมีสัมประสิทธิ์ของ i เท่ากัน จึงได้ x = 5" }
+        ]
+      },
+      "complex-algebra": {
+        title: "สมบัติเชิงพีชคณิต สังยุค และค่าสัมบูรณ์",
+        questions: [
+          { prompt: "(3 - 2i) + (1 + 5i) เท่ากับข้อใด?", choices: ["4 + 3i", "4 - 7i", "2 + 3i", "4 + 7i"], answer: 0, explanation: "รวมส่วนจริง 3 + 1 = 4 และรวมสัมประสิทธิ์ของ i คือ -2 + 5 = 3 จึงได้ 4 + 3i" },
+          { prompt: "(5 + 2i) - (1 - 3i) เท่ากับข้อใด?", choices: ["4 - i", "4 + 5i", "6 - i", "6 + 5i"], answer: 1, explanation: "ลบทีละส่วน: (5 - 1) + [2 - (-3)]i = 4 + 5i" },
+          { prompt: "(2 + i)(3 - 2i) เท่ากับข้อใด?", choices: ["8 - i", "4 - i", "8 + i", "6 - i"], answer: 0, explanation: "กระจายพจน์ได้ 6 - 4i + 3i - 2i²; ใช้ i² = -1 จึงเป็น 6 - i + 2 = 8 - i" },
+          { prompt: "สังยุคของ z = -5 + 12i คือข้อใด?", choices: ["-5 - 12i", "5 + 12i", "-5 + 12i", "5 - 12i"], answer: 0, explanation: "การหาสังยุคให้เปลี่ยนเครื่องหมายหน้าพจน์ i ดังนั้น z̄ = -5 - 12i" },
+          { prompt: "|3 + 4i| มีค่าเท่าไร?", choices: ["5", "7", "12", "25"], answer: 0, explanation: "|z| = √(a² + b²) จึงได้ √(3² + 4²) = √25 = 5" },
+          { prompt: "(4 + 2i) ÷ (1 - i) เท่ากับข้อใด?", choices: ["1 + 3i", "3 + i", "1 - 3i", "3 - i"], answer: 0, explanation: "คูณเศษและส่วนด้วยสังยุค 1 + i: เศษได้ 2 + 6i ส่วนได้ 2 จึงคำตอบคือ 1 + 3i" },
+          { prompt: "ถ้า z = -3 + 4i แล้ว z + z̄ เท่ากับเท่าไร?", choices: ["-6", "8i", "-6 + 8i", "6"], answer: 0, explanation: "สังยุคคือ -3 - 4i ดังนั้น z + z̄ = (-3 + 4i) + (-3 - 4i) = -6" },
+          { prompt: "ถ้า z = -3 + 4i แล้ว z - z̄ เท่ากับข้อใด?", choices: ["-6", "8i", "-8i", "-6 + 8i"], answer: 1, explanation: "z̄ = -3 - 4i จึง z - z̄ = (-3 + 4i) - (-3 - 4i) = 8i" },
+          { prompt: "(3 - 4i)(3 + 4i) มีค่าเท่าไร?", choices: ["25", "7", "9 - 16i", "25i"], answer: 0, explanation: "จำนวนทั้งสองเป็นสังยุคกัน ผลคูณเท่ากับ 3² + 4² = 25" },
+          { prompt: "|1 - √3i| มีค่าเท่าไร?", choices: ["2", "√2", "4", "√3"], answer: 0, explanation: "|z| = √(1² + (-√3)²) = √4 = 2" }
+        ]
+      },
+      "complex-polar": {
+        title: "กราฟและรูปเชิงขั้ว (Polar Form)",
+        questions: [
+          { prompt: "จำนวน z = -2 + 3i แทนจุดใดบนระนาบเชิงซ้อน?", choices: ["(-2, 3)", "(3, -2)", "(2, 3)", "(-2, -3)"], answer: 0, explanation: "แกนนอนแทนส่วนจริง a = -2 และแกนตั้งแทนส่วนจินตภาพ b = 3 จึงเป็นจุด (-2, 3)" },
+          { prompt: "จุดแทนจำนวน -1 + √3i อยู่ในจตุภาคใด?", choices: ["จตุภาค I", "จตุภาค II", "จตุภาค III", "จตุภาค IV"], answer: 1, explanation: "ส่วนจริงเป็นลบและส่วนจินตภาพเป็นบวก จึงอยู่จตุภาคที่ II" },
+          { prompt: "โมดูลัสของ 3 + 4i ซึ่งเป็นค่า r ในรูปเชิงขั้วเท่ากับเท่าไร?", choices: ["5", "7", "12", "25"], answer: 0, explanation: "r = |z| = √(3² + 4²) = √25 = 5" },
+          { prompt: "จำนวน z = i มีมุมหลัก θ เท่าไร เมื่อ 0° ≤ θ < 360°?", choices: ["0°", "90°", "180°", "270°"], answer: 1, explanation: "จุด i คือ (0, 1) อยู่บนแกนจินตภาพบวก จึงมีมุม 90° จากแกนจริงบวก" },
+          { prompt: "-1 + √3i เขียนเป็นรูปเชิงขั้วได้อย่างไร?", choices: ["2(cos 120° + i sin 120°)", "2(cos 60° + i sin 60°)", "√3(cos 120° + i sin 120°)", "2(cos 300° + i sin 300°)"], answer: 0, explanation: "r = √(1 + 3) = 2 และจุด (-1, √3) อยู่จตุภาค II มีมุม 120°" },
+          { prompt: "2(cos 0° + i sin 0°) เขียนในรูป a + bi ได้เป็นข้อใด?", choices: ["2", "2i", "-2", "-2i"], answer: 0, explanation: "cos 0° = 1 และ sin 0° = 0 จึงได้ 2(1 + 0i) = 2" },
+          { prompt: "[2(cos 30° + i sin 30°)]³ เท่ากับข้อใด?", choices: ["8i", "8", "-8i", "2i"], answer: 0, explanation: "ใช้เดอมัวฟวร์: 2³[cos 90° + i sin 90°] = 8i" },
+          { prompt: "จำนวน 1 - i มีมุมหลัก θ และโมดูลัส r เป็นข้อใด?", choices: ["r = √2, θ = 315°", "r = 2, θ = 45°", "r = √2, θ = 135°", "r = 1, θ = 315°"], answer: 0, explanation: "r = √(1² + (-1)²) = √2 และจุด (1, -1) อยู่จตุภาค IV จึงมีมุม 315°" },
+          { prompt: "[3(cos 60° + i sin 60°)]² เท่ากับข้อใด?", choices: ["9(cos 120° + i sin 120°)", "6(cos 60° + i sin 60°)", "9(cos 30° + i sin 30°)", "3(cos 120° + i sin 120°)"], answer: 0, explanation: "ยกกำลัง r เป็น 3² = 9 และคูณมุม 60° ด้วย 2 ได้ 120°" },
+          { prompt: "5(cos 180° + i sin 180°) เขียนในรูป a + bi ได้เป็นข้อใด?", choices: ["-5", "5", "5i", "-5i"], answer: 0, explanation: "cos 180° = -1 และ sin 180° = 0 จึงได้ 5(-1 + 0i) = -5" }
+        ]
+      },
+      "complex-roots": {
+        title: "รากที่สอง รากที่ n และสมการพหุนาม",
+        questions: [
+          { prompt: "รากที่สองทั้งหมดของ 3 + 4i คือข้อใด?", choices: ["2 + i และ -2 - i", "2 - i และ -2 + i", "1 + 2i และ -1 - 2i", "3 + 4i และ -3 - 4i"], answer: 0, explanation: "(2 + i)² = 3 + 4i ดังนั้นรากสองค่าคือ 2 + i และจำนวนตรงข้าม -2 - i" },
+          { prompt: "รากที่สองของ -1 ในจำนวนเชิงซ้อนคือข้อใด?", choices: ["i และ -i", "1 และ -1", "√-1 และ 0", "2i และ -2i"], answer: 0, explanation: "i² = -1 และ (-i)² = -1 ดังนั้นรากที่สองทั้งสองค่าคือ i และ -i" },
+          { prompt: "รากที่สองของ -9 คือข้อใด?", choices: ["3i และ -3i", "3 และ -3", "9i และ -9i", "i และ -i"], answer: 0, explanation: "(3i)² = 9i² = -9 และ (-3i)² = -9 จึงได้ราก 3i และ -3i" },
+          { prompt: "คำตอบของ z² + 4z + 13 = 0 คือข้อใด?", choices: ["-2 + 3i และ -2 - 3i", "2 + 3i และ 2 - 3i", "-4 + 3i และ -4 - 3i", "-2 + i และ -2 - i"], answer: 0, explanation: "ใช้สูตรกำลังสอง: z = [-4 ± √(16 - 52)]/2 = [-4 ± 6i]/2 จึงได้ -2 ± 3i" },
+          { prompt: "รากของสมการ z² - 5z + 6 = 0 คือข้อใด?", choices: ["2 และ 3", "-2 และ -3", "1 และ 6", "-1 และ -6"], answer: 0, explanation: "แยกตัวประกอบได้ (z - 2)(z - 3) = 0 จึงได้ z = 2 หรือ z = 3" },
+          { prompt: "สมการ z² + 4z + 4 = 0 มีรากอย่างไร?", choices: ["z = -2 เป็นรากซ้ำ", "z = 2 เป็นรากซ้ำ", "z = ±2i", "z = -4 และ 0"], answer: 0, explanation: "แยกตัวประกอบได้ (z + 2)² = 0 ดังนั้น z = -2 เป็นรากซ้ำสองครั้ง" },
+          { prompt: "พหุนามดีกรี 3 มีรากเชิงซ้อนกี่ราก เมื่อนับรากซ้ำ?", choices: ["1", "2", "3", "4"], answer: 2, explanation: "ทฤษฎีบทมูลฐานของพีชคณิตระบุว่าพหุนามดีกรี n มีรากเชิงซ้อน n ราก เมื่อนับรากซ้ำ ดังนั้นดีกรี 3 มี 3 ราก" },
+          { prompt: "รากที่สองของ 25 คือข้อใด?", choices: ["5 และ -5", "5 เท่านั้น", "25 และ -25", "i และ -i"], answer: 0, explanation: "ทั้ง 5² = 25 และ (-5)² = 25 จึงมีรากที่สองสองค่า คือ 5 และ -5" },
+          { prompt: "จำนวนรากที่สี่ของ 16 ในจำนวนเชิงซ้อนมีทั้งหมดกี่ค่า?", choices: ["1", "2", "3", "4"], answer: 3, explanation: "สำหรับจำนวนที่ไม่เป็นศูนย์ รากที่ n มี n ค่า ดังนั้นรากที่สี่ของ 16 มี 4 ค่า" },
+          { prompt: "คำตอบของ z² + 9 = 0 คือข้อใด?", choices: ["3i และ -3i", "3 และ -3", "9i และ -9i", "i และ -i"], answer: 0, explanation: "ย้ายข้างได้ z² = -9 และเพราะ (3i)² = (-3i)² = -9 จึงได้ z = 3i หรือ z = -3i" }
+        ]
+      },
+      algebra: {
+        title: "จำนวนเชิงซ้อน",
+        questions: [
+          {
+            prompt: "ถ้า z = -3 + 4i แล้ว Re(z) และ Im(z) คือเท่าไรตามลำดับ?",
+            choices: ["Re(z) = -3, Im(z) = 4", "Re(z) = 4, Im(z) = -3", "Re(z) = -3, Im(z) = -4", "Re(z) = 3, Im(z) = 4"],
+            answer: 0,
+            explanation: "เขียนจำนวนเชิงซ้อนในรูป z = a + bi โดย a เป็นส่วนจริงและ b เป็นส่วนจินตภาพ เมื่อเทียบ z = -3 + 4i จะได้ a = -3 และ b = 4 ดังนั้น Re(z) = -3 และ Im(z) = 4"
+          },
+          {
+            prompt: "ถ้า (2x - 1) + (y + 3)i = 5 - 2i แล้ว x และ y มีค่าเท่าไร?",
+            choices: ["x = 3, y = -5", "x = -3, y = -5", "x = 3, y = 5", "x = 2, y = -5"],
+            answer: 0,
+            explanation: "จำนวนเชิงซ้อนสองจำนวนเท่ากันเมื่อส่วนจริงและส่วนจินตภาพเท่ากันแยกกัน: 2x - 1 = 5 จึงได้ 2x = 6 และ x = 3; ส่วน y + 3 = -2 จึงได้ y = -5"
+          },
+          {
+            prompt: "ค่า i²³ เท่ากับข้อใด?",
+            choices: ["-i", "i", "-1", "1"],
+            answer: 0,
+            explanation: "กำลังของ i วนซ้ำทุก 4 กำลัง เพราะ i⁴ = 1 เขียน 23 = 4 × 5 + 3 จึงได้ i²³ = (i⁴)⁵ × i³ = 1⁵ × (-i) = -i"
+          },
+          {
+            prompt: "ผลบวก (3 - 2i) + (1 + 5i) เท่ากับข้อใด?",
+            choices: ["4 + 3i", "4 - 7i", "2 + 3i", "4 + 7i"],
+            answer: 0,
+            explanation: "รวมพจน์ส่วนจริงเข้าด้วยกัน และรวมพจน์ที่มี i เข้าด้วยกัน: (3 + 1) + (-2 + 5)i = 4 + 3i"
+          },
+          {
+            prompt: "ผลคูณ (2 + i)(3 - 2i) เท่ากับข้อใด?",
+            choices: ["8 - i", "8 + i", "4 - i", "6 - i"],
+            answer: 0,
+            explanation: "กระจายพจน์: 6 - 4i + 3i - 2i² จากนั้นใช้ i² = -1 จะได้ 6 - i + 2 = 8 - i"
+          },
+          {
+            prompt: "ถ้า z = -5 + 12i แล้วสังยุคของ z และ |z| คือข้อใด?",
+            choices: ["-5 - 12i และ 13", "-5 + 12i และ 13", "5 - 12i และ 17", "-5 - 12i และ 7"],
+            answer: 0,
+            explanation: "สังยุคเปลี่ยนเครื่องหมายส่วนจินตภาพ จึงได้ z̄ = -5 - 12i; โมดูลัสคือ |z| = √((-5)² + 12²) = √(25 + 144) = √169 = 13"
+          },
+          {
+            prompt: "ผลหาร (4 + 2i) ÷ (1 - i) เท่ากับข้อใด?",
+            choices: ["1 + 3i", "3 + i", "1 - 3i", "3 - i"],
+            answer: 0,
+            explanation: "คูณทั้งเศษและส่วนด้วยสังยุคของ 1 - i คือ 1 + i: [(4 + 2i)(1 + i)] ÷ [(1 - i)(1 + i)] = (2 + 6i) ÷ 2 = 1 + 3i"
+          },
+          {
+            prompt: "จำนวน z = -1 + √3i เขียนเป็นรูปเชิงขั้ว r(cos θ + i sin θ) ได้อย่างไร เมื่อ 0° ≤ θ < 360°?",
+            choices: ["2(cos 120° + i sin 120°)", "2(cos 60° + i sin 60°)", "4(cos 120° + i sin 120°)", "2(cos 300° + i sin 300°)"],
+            answer: 0,
+            explanation: "หารัศมี r = |z| = √((-1)² + (√3)²) = 2; จุด (-1, √3) อยู่จตุภาคที่ 2 โดย cos θ = -1/2 และ sin θ = √3/2 จึงได้ θ = 120° และรูปเชิงขั้วคือ 2(cos 120° + i sin 120°)"
+          },
+          {
+            prompt: "ใช้ทฤษฎีบทเดอมัวฟวร์หาค่า [2(cos 30° + i sin 30°)]³",
+            choices: ["8i", "8", "-8i", "2i"],
+            answer: 0,
+            explanation: "ทฤษฎีบทเดอมัวฟวร์ให้ยกกำลังทั้ง r และมุม: 2³[cos(3 × 30°) + i sin(3 × 30°)] = 8(cos 90° + i sin 90°) = 8i"
+          },
+          {
+            prompt: "รากที่สองทั้งหมดของจำนวนเชิงซ้อน 3 + 4i คือข้อใด?",
+            choices: ["2 + i และ -2 - i", "2 - i และ -2 + i", "1 + 2i และ -1 - 2i", "3 + 4i และ -3 - 4i"],
+            answer: 0,
+            explanation: "ให้ w = x + yi แล้ว w² = (x² - y²) + 2xyi = 3 + 4i จึงได้ x² - y² = 3 และ 2xy = 4; อีกทั้ง |w|² = |3 + 4i| = 5 ทำให้ x² + y² = 5 เมื่อนำสมการมาบวกกันได้ x² = 4 และ y² = 1 โดย xy = 2 บังคับให้ x,y มีเครื่องหมายเดียวกัน ดังนั้นรากคือ 2 + i และ -2 - i"
+          }
+        ]
+      }
+    };
+
+    const matchingGames = {
+      "complex-meaning": {
+        title: "ความหมายและโครงสร้าง",
+        pairs: [
+          { prompt: "ถ้า z = -3 + 4i ส่วนจริงของ z เท่ากับเท่าไร?", answer: "-3", explanation: "เทียบกับ z = a + bi จะได้ a = -3 ดังนั้น Re(z) = -3" },
+          { prompt: "ถ้า z = 4 - 7i สัมประสิทธิ์ของ i เท่ากับเท่าไร?", answer: "-7", explanation: "Im(z) คือสัมประสิทธิ์ของ i ไม่ใช่ทั้งพจน์ จึงได้ Im(z) = -7" },
+          { prompt: "ลองหาค่า i²³ ดูสิ", answer: "-i", explanation: "23 หาร 4 เหลือเศษ 3 จึงได้ i²³ = i³ = -i" },
+          { prompt: "ถ้า (2x - 1) + (y + 3)i = 5 - 2i ค่า x เท่ากับเท่าไร?", answer: "3", explanation: "เทียบส่วนจริง 2x - 1 = 5 จึงได้ 2x = 6 และ x = 3" },
+          { prompt: "ถ้า z = 6 - 2i ส่วนจริงของ z เป็นเท่าไร?", answer: "6", explanation: "ส่วนจริงคือจำนวนที่ไม่มี i ดังนั้น Re(z) = 6" },
+          { prompt: "ถ้า z = -8 - 6i ค่า Im(z) เป็นเท่าไร?", answer: "-6", explanation: "Im(z) คือสัมประสิทธิ์ของ i จึงได้ Im(z) = -6" },
+          { prompt: "เขียน 7 ให้อยู่ในรูป a + bi แล้วส่วนจินตภาพเป็นเท่าไร?", answer: "0", explanation: "เขียน 7 เป็น 7 + 0i จึงมีส่วนจินตภาพเท่ากับ 0" },
+          { prompt: "ถ้า z = 2 + 5i จุดของ z บนระนาบเชิงซ้อนคือจุดใด?", answer: "(2, 5)", explanation: "ส่วนจริงเป็น 2 และส่วนจินตภาพเป็น 5 จึงแทนจุด (2, 5)" },
+          { prompt: "ลองหาค่า i⁶ ดูสิ", answer: "-1", explanation: "i⁶ = i⁴ × i² = 1 × (-1) = -1" },
+          { prompt: "ถ้า (x - 4) + 2i = 3 + 2i แล้ว x เท่ากับเท่าไร?", answer: "7", explanation: "เทียบส่วนจริง x - 4 = 3 จึงได้ x = 7" },
+          { prompt: "ถ้า (2x + 1) - 3i = 9 - 3i แล้ว x เท่ากับเท่าไร?", answer: "4", explanation: "เทียบส่วนจริง 2x + 1 = 9 จึงได้ x = 4" },
+          { prompt: "ถ้า 5 + (y - 2)i = 5 + 6i แล้ว y เท่ากับเท่าไร?", answer: "8", explanation: "เทียบสัมประสิทธิ์ของ i: y - 2 = 6 จึงได้ y = 8" },
+          { prompt: "ถ้า 4 + yi = 4 - 9i แล้ว y เป็นเท่าไร?", answer: "-9", explanation: "เทียบสัมประสิทธิ์ของ i จึงได้ y = -9" },
+          { prompt: "ถ้า z = -2 + 11i จุดของ z บนระนาบเชิงซ้อนอยู่ที่ใด?", answer: "(-2, 11)", explanation: "แกนนอนแทนส่วนจริง -2 และแกนตั้งแทนส่วนจินตภาพ 11 จึงเป็นจุด (-2, 11)" },
+          { prompt: "ถ้า a = 4 และ b = 7 จะเขียน z = a + bi ได้เป็นเท่าไร?", answer: "4 + 7i", explanation: "แทน a = 4 และ b = 7 ใน z = a + bi จะได้ z = 4 + 7i" }
+        ]
+      },
+      "complex-algebra": {
+        title: "พีชคณิตและโมดูลัส",
+        pairs: [
+          { prompt: "ลองบวก (3 - 2i) กับ (1 + 5i) ดู ผลลัพธ์เป็นเท่าไร?", answer: "4 + 3i", explanation: "รวมส่วนจริง 3 + 1 = 4 และส่วนจินตภาพ -2 + 5 = 3 จึงได้ 4 + 3i" },
+          { prompt: "สังยุคของ -5 + 12i คือจำนวนใด?", answer: "-5 - 12i", explanation: "การหาสังยุคเปลี่ยนเครื่องหมายหน้าพจน์ i จาก +12i เป็น -12i" },
+          { prompt: "โมดูลัสของ 3 + 4i มีค่าเท่าไร?", answer: "5", explanation: "|z| = √(3² + 4²) = √25 = 5" },
+          { prompt: "ลองคูณ (2 + i)(3 - 2i) ดู ผลลัพธ์เป็นเท่าไร?", answer: "8 - i", explanation: "กระจายพจน์ได้ 6 - 4i + 3i - 2i² แล้วใช้ i² = -1 จึงได้ 8 - i" },
+          { prompt: "ถ้าเอา 4 + 3i มาบวกกับ 2 - i จะได้เท่าไร?", answer: "6 + 2i", explanation: "บวกส่วนจริง 4 + 2 = 6 และสัมประสิทธิ์ของ i คือ 3 - 1 = 2" },
+          { prompt: "ลองหา (8 - 5i) - (3 + 2i) ดู ได้คำตอบเท่าไร?", answer: "5 - 7i", explanation: "ลบส่วนจริง 8 - 3 = 5 และสัมประสิทธิ์ของ i คือ -5 - 2 = -7" },
+          { prompt: "ผลคูณของ (1 + 2i) กับ (2 + 3i) เป็นเท่าไร?", answer: "-4 + 7i", explanation: "คูณกระจายได้ 2 + 3i + 4i + 6i² = -4 + 7i" },
+          { prompt: "สังยุคของ 7 - 6i คืออะไร?", answer: "7 + 6i", explanation: "สังยุคเปลี่ยนเครื่องหมายหน้าพจน์ i จึงได้ 7 + 6i" },
+          { prompt: "โมดูลัสของ 5 + 12i เป็นเท่าไร?", answer: "13", explanation: "|z| = √(5² + 12²) = √169 = 13" },
+          { prompt: "ผลหารของ (6 + 3i) ÷ (1 - i) เป็นเท่าไร?", answer: "(3 + 9i) / 2", explanation: "คูณเศษและส่วนด้วย 1 + i จะได้เศษ 3 + 9i และส่วน 2" },
+          { prompt: "ถ้า z = 2 - 5i แล้ว z + z̄ มีค่าเท่าไร?", answer: "4", explanation: "z̄ = 2 + 5i ดังนั้น z + z̄ = (2 - 5i) + (2 + 5i) = 4" },
+          { prompt: "ถ้า z = 2 - 5i แล้ว z - z̄ มีค่าเท่าไร?", answer: "-10i", explanation: "z̄ = 2 + 5i ดังนั้น z - z̄ = (2 - 5i) - (2 + 5i) = -10i" },
+          { prompt: "ผลคูณของ 5 + 12i กับ 5 - 12i เป็นเท่าไร?", answer: "169", explanation: "จำนวนเป็นสังยุคกัน ผลคูณคือ 5² + 12² = 169" },
+          { prompt: "โมดูลัสของ 8 - 15i มีค่าเท่าไร?", answer: "17", explanation: "|z| = √(8² + (-15)²) = √289 = 17" },
+          { prompt: "ลองหาร (8 + 4i) ด้วย (2 - i) ดู ผลลัพธ์เป็นเท่าไร?", answer: "(12 + 16i) / 5", explanation: "คูณเศษและส่วนด้วย 2 + i จะได้เศษ 12 + 16i และส่วน 5" }
+        ]
+      },
+      "complex-polar": {
+        title: "กราฟและรูปเชิงขั้ว",
+        pairs: [
+          { prompt: "ลองเขียน -1 + √3i ให้อยู่ในรูปเชิงขั้วดูสิ", answer: "2(cos 120° + i sin 120°)", explanation: "r = √(1 + 3) = 2 และจุด (-1, √3) อยู่จตุภาค II จึงมีมุม 120°" },
+          { prompt: "ถ้า z = 1 - i มุมหลัก θ ของ z เป็นเท่าไร?", answer: "315°", explanation: "จุด (1, -1) อยู่จตุภาค IV โดยมีมุมอ้างอิง 45° จึงได้มุมหลัก 360° - 45° = 315°" },
+          { prompt: "ลองใช้ทฤษฎีบทเดอมัวฟวร์หา [2(cos 30° + i sin 30°)]³ ดูสิ", answer: "8i", explanation: "ใช้เดอมัวฟวร์: 2³[cos(3 × 30°) + i sin(3 × 30°)] = 8(cos 90° + i sin 90°) = 8i" },
+          { prompt: "โมดูลัส r ของ z = 3 + 4i มีค่าเท่าไร?", answer: "5", explanation: "r = |z| = √(3² + 4²) = √25 = 5" },
+          { prompt: "ถ้า z = 3 + 3i รูปเชิงขั้วของ z คืออะไร?", answer: "3√2(cos 45° + i sin 45°)", explanation: "r = √(3² + 3²) = 3√2 และจุดอยู่จตุภาค I จึงมีมุม 45°" },
+          { prompt: "ถ้า z = -1 - i มุมหลักของ z ในช่วง 0° ถึง 360° เป็นเท่าไร?", answer: "225°", explanation: "จุด (-1, -1) อยู่จตุภาค III มีมุมอ้างอิง 45° จึงได้มุม 180° + 45° = 225°" },
+          { prompt: "ลองยกกำลัง [3(cos 60° + i sin 60°)]² ดูสิ", answer: "9(cos 120° + i sin 120°)", explanation: "เดอมัวฟวร์ให้ยกกำลัง r เป็น 3² = 9 และคูณมุมเป็น 2 × 60° = 120°" },
+          { prompt: "ถ้า z = -5 + 0i มุมหลัก θ เป็นเท่าไร?", answer: "180°", explanation: "จำนวนอยู่บนแกนจริงลบ จึงมีมุมหลัก 180°" },
+          { prompt: "โมดูลัส r ของ z = 5 - 12i เป็นเท่าไร?", answer: "13", explanation: "r = √(5² + (-12)²) = √169 = 13" },
+          { prompt: "เขียน z = 0 + 2i ให้อยู่ในรูป a + bi แบบย่อได้อย่างไร?", answer: "2i", explanation: "ส่วนจริงเป็น 0 และส่วนจินตภาพเป็น 2 จึงเขียนได้เป็น 2i" },
+          { prompt: "ถ้า z = √3 + i มุมหลัก θ เท่ากับเท่าไร?", answer: "30°", explanation: "จุดอยู่จตุภาค I และ tan θ = 1/√3 จึงได้ θ = 30°" },
+          { prompt: "ถ้า z = -√3 + i มุมหลัก θ เป็นเท่าไร?", answer: "150°", explanation: "จุดอยู่จตุภาค II มีมุมอ้างอิง 30° จึงได้มุม 180° - 30° = 150°" },
+          { prompt: "ลองใช้ทฤษฎีบทเดอมัวฟวร์หา [2(cos 45° + i sin 45°)]² ดูสิ", answer: "4i", explanation: "เดอมัวฟวร์ให้ 2²[cos 90° + i sin 90°] = 4i" },
+          { prompt: "ผลลัพธ์ของ [2(cos 30° + i sin 30°)]² คืออะไร?", answer: "4(cos 60° + i sin 60°)", explanation: "ยกกำลัง r ได้ 2² = 4 และคูณมุมเป็น 2 × 30° = 60°" },
+          { prompt: "ถ้า z = -2i มุมหลัก θ ในช่วง 0° ถึง 360° เป็นเท่าไร?", answer: "270°", explanation: "จุดอยู่บนแกนจินตภาพลบ จึงมีมุมหลัก 270°" }
+        ]
+      },
+      "complex-roots": {
+        title: "รากและสมการพหุนาม",
+        pairs: [
+          { prompt: "รากที่สองค่าหนึ่งของ 3 + 4i คืออะไร?", answer: "2 + i", explanation: "ตรวจสอบได้ว่า (2 + i)² = 4 + 4i + i² = 3 + 4i" },
+          { prompt: "รากที่สองของ -9 มีค่าอะไรบ้าง?", answer: "±3i", explanation: "(3i)² = 9i² = -9 และ (-3i)² = -9 จึงได้ราก ±3i" },
+          { prompt: "ลองแก้สมการ z² + 4z + 13 = 0 ดูสิ", answer: "-2 ± 3i", explanation: "สูตรกำลังสองให้ z = [-4 ± √(16 - 52)]/2 = [-4 ± 6i]/2 = -2 ± 3i" },
+          { prompt: "16 มีรากที่สี่ในจำนวนเชิงซ้อนทั้งหมดกี่ค่า?", answer: "4", explanation: "จำนวนเชิงซ้อนที่ไม่เป็นศูนย์มีรากที่ n จำนวน n ค่า ดังนั้นรากที่สี่มี 4 ค่า" },
+          { prompt: "รากที่สองค่าหนึ่งของ 5 + 12i คืออะไร?", answer: "3 + 2i", explanation: "ตรวจสอบ (3 + 2i)² = 9 + 12i - 4 = 5 + 12i" },
+          { prompt: "รากที่สองของ -16 มีค่าอะไรบ้าง?", answer: "±4i", explanation: "(4i)² = -16 และ (-4i)² = -16 จึงได้ราก ±4i" },
+          { prompt: "คำตอบของ z² - 6z + 13 = 0 คืออะไร?", answer: "3 ± 2i", explanation: "สูตรกำลังสองให้ z = [6 ± √(36 - 52)]/2 = [6 ± 4i]/2 = 3 ± 2i" },
+          { prompt: "-8 มีรากที่สามในจำนวนเชิงซ้อนทั้งหมดกี่ค่า?", answer: "3", explanation: "จำนวนเชิงซ้อนที่ไม่เป็นศูนย์มีรากที่สามทั้งหมด 3 ค่า" },
+          { prompt: "รากที่สองของ -25 มีค่าอะไรบ้าง?", answer: "±5i", explanation: "(5i)² = -25 และ (-5i)² = -25 จึงได้ราก ±5i" },
+          { prompt: "ลองแก้สมการ z² + 2z + 5 = 0 ดูสิ", answer: "-1 ± 2i", explanation: "สูตรกำลังสองให้ z = [-2 ± √(4 - 20)]/2 = [-2 ± 4i]/2 = -1 ± 2i" },
+          { prompt: "รากที่สองค่าหนึ่งของ 8i คืออะไร?", answer: "2 + 2i", explanation: "(2 + 2i)² = 4 + 8i - 4 = 8i" },
+          { prompt: "32 มีรากที่ห้าในจำนวนเชิงซ้อนทั้งหมดกี่ค่า?", answer: "5", explanation: "จำนวนเชิงซ้อนที่ไม่เป็นศูนย์มีรากที่ห้าทั้งหมด 5 ค่า" },
+          { prompt: "คำตอบของ z² - 4z + 8 = 0 คืออะไร?", answer: "2 ± 2i", explanation: "สูตรกำลังสองให้ z = [4 ± √(16 - 32)]/2 = [4 ± 4i]/2 = 2 ± 2i" },
+          { prompt: "รากของสมการ z² + 1 = 0 คืออะไร?", answer: "±i", explanation: "z² = -1 จึงได้ราก z = i และ z = -i" },
+          { prompt: "ลองแก้สมการ z² + 6z + 25 = 0 ดูสิ", answer: "-3 ± 4i", explanation: "สูตรกำลังสองให้ z = [-6 ± √(36 - 100)]/2 = [-6 ± 8i]/2 = -3 ± 4i" }
+        ]
+      }
+    };
+
+    const matchStudyGuides = {
+      "complex-meaning": {
+        title: "ความหมายและโครงสร้างของจำนวนเชิงซ้อน",
+        href: "?lesson=complex#lesson-meaning"
+      },
+      "complex-algebra": {
+        title: "พีชคณิตและโมดูลัส",
+        href: "?lesson=complex#lesson-algebra"
+      },
+      "complex-polar": {
+        title: "กราฟและรูปเชิงขั้ว",
+        href: "?lesson=complex#lesson-polar"
+      },
+      "complex-roots": {
+        title: "รากและสมการพหุนาม",
+        href: "?lesson=complex#lesson-roots"
+      }
+    };
+
+    const quiz = document.querySelector(".quiz");
+    const quizActive = document.querySelector(".quiz-active");
+    const quizResult = document.querySelector(".quiz-result");
+    const lessonSection = document.querySelector("#lesson");
+    const practiceSection = document.querySelector("#practice");
+    const practiceCard = document.querySelector(".practice-card");
+    const practiceTitle = document.querySelector("#practice-title");
+    const practiceDescription = document.querySelector("#practice-description");
+    const quizTopic = document.querySelector("#quiz-topic");
+    const quizCount = document.querySelector("#quiz-count");
+    const quizScore = document.querySelector("#quiz-score");
+    const quizProgress = document.querySelector(".quiz-progress");
+    const quizProgressBar = document.querySelector(".quiz-progress-bar");
+    const quizQuestion = document.querySelector("#quiz-question");
+    const quizOptions = document.querySelector(".quiz-options");
+    const quizFeedback = document.querySelector(".quiz-feedback");
+    const quizNext = document.querySelector(".quiz-next");
+    const quizResultTitle = document.querySelector(".quiz-result-title");
+    const quizResultCopy = document.querySelector(".quiz-result-copy");
+    let currentTopic = null;
+    let questionIndex = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrectPosition = -1;
+    let correctPositionCounts = [];
+    let previousCorrectPosition = -1;
+    const matchQuestionPanel = document.querySelector("#match-question-panel");
+    const matchQuestionCount = document.querySelector("#match-question-count");
+    const matchQuestionPrompt = document.querySelector("#match-question-prompt");
+    const matchAnswerOptions = document.querySelector("#match-answer-options");
+    const matchNext = document.querySelector("#match-next");
+    const matchTopicTitle = document.querySelector("#match-topic-title");
+    const matchScore = document.querySelector("#match-score");
+    const matchProgress = document.querySelector(".match-progress");
+    const matchProgressBar = document.querySelector(".match-progress-bar");
+    const matchStatus = document.querySelector("#match-status");
+    const matchComplete = document.querySelector("#match-complete");
+    const matchExplanation = document.querySelector("#match-explanation");
+    const matchExplanationText = document.querySelector("#match-explanation-text");
+    const matchCompleteTitle = document.querySelector("#match-complete-title");
+    const matchCompleteScore = document.querySelector("#match-complete-score");
+    const matchCompleteNext = document.querySelector("#match-complete-next");
+    const matchCompleteSummary = document.querySelector("#match-complete-summary");
+    const matchCompleteBreakdown = document.querySelector("#match-complete-breakdown");
+    const matchCompleteRecommendation = document.querySelector("#match-complete-recommendation");
+    const matchCompleteStudyLink = document.querySelector("#match-complete-study-link");
+    const matchJoin = document.querySelector("#match-join");
+    const matchJoinForm = document.querySelector(".match-join-form");
+    const matchPlayerInput = document.querySelector("#match-player-input");
+    const matchJoinError = document.querySelector("#match-join-error");
+    const matchPlayerName = document.querySelector("#match-player-name");
+    const minigameShell = document.querySelector(".minigame-shell");
+    const matchTopicButtons = Array.from(document.querySelectorAll(".match-topic-button"));
+    const matchTopicOrder = matchTopicButtons.map((button) => button.dataset.matchTopic);
+    const matchTopicScores = new Map();
+    let activePlayerName = "";
+    let activeMatchTopic = null;
+    let matchTopicIndex = 0;
+    let nextMatchTopicTimer = null;
+    let matchQuestionIndex = 0;
+    let matchAnswered = false;
+    let matchedPairIds = new Set();
+    let resolvedPairIds = new Set();
+
+    function updateMatchTopicProgress() {
+      matchTopicButtons.forEach((button, index) => {
+        const completed = matchTopicScores.has(button.dataset.matchTopic);
+        const status = button.querySelector(".match-topic-status");
+        button.disabled = true;
+        button.dataset.completed = String(completed);
+        button.setAttribute("aria-pressed", String(index === matchTopicIndex && !completed));
+        status.hidden = !completed;
+        status.textContent = currentLanguage === "en" ? "✓ Complete" : "✓ เสร็จแล้ว";
+      });
+    }
+
+    function createMatchOption(text, isCorrect) {
+      const button = document.createElement("button");
+      button.className = "match-card";
+      button.type = "button";
+      button.dataset.isCorrect = String(isCorrect);
+      button.textContent = text;
+      button.addEventListener("click", () => answerMatchingQuestion(button, isCorrect));
+      return button;
+    }
+
+    function startMatchingGame(topicKey) {
+      const game = matchingGames[topicKey];
+      if (!game) {
+        throw new Error(`Unknown matching game topic: ${topicKey}`);
+      }
+      if (topicKey !== matchTopicOrder[matchTopicIndex] || matchTopicScores.has(topicKey)) {
+        throw new Error(`Cannot start matching game topic out of order: ${topicKey}`);
+      }
+
+      activeMatchTopic = topicKey;
+      matchQuestionIndex = 0;
+      matchAnswered = false;
+      matchedPairIds = new Set();
+      resolvedPairIds = new Set();
+      matchTopicTitle.textContent = localized(game.title);
+      matchScore.textContent = currentLanguage === "en"
+        ? `Correct 0 of ${game.pairs.length}`
+        : `ตอบถูก 0 จาก ${game.pairs.length} ข้อ`;
+      matchProgress.setAttribute("aria-valuemax", String(game.pairs.length));
+      matchProgress.setAttribute("aria-valuenow", "0");
+      matchProgressBar.style.width = "0%";
+      setMatchStatus("เลือกคำตอบที่คิดว่าถูกได้เลย", "Choose the answer you think is correct.");
+      matchComplete.hidden = true;
+      matchCompleteNext.hidden = true;
+      matchCompleteSummary.hidden = true;
+      matchQuestionPanel.hidden = false;
+      matchExplanation.hidden = true;
+      matchExplanationText.textContent = "";
+      renderMatchingQuestion(game);
+
+      updateMatchTopicProgress();
+    }
+
+    function getMatchAnswerType(answer) {
+      if (answer.includes("cos") || answer.includes("sin")) return "polar";
+      if (answer.includes("°")) return "angle";
+      if (/^\(-?\d+,\s*-?\d+\)$/.test(answer)) return "coordinate";
+      if (/^[+-]?\d+(?:\.\d+)?$/.test(answer)) return "number";
+      return "complex";
+    }
+
+    function shuffleMatchOptions(options) {
+      for (let index = options.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [options[index], options[randomIndex]] = [options[randomIndex], options[index]];
+      }
+    }
+
+    function renderMatchingQuestion(game) {
+      const question = game.pairs[matchQuestionIndex];
+      matchAnswered = false;
+      matchQuestionCount.textContent = currentLanguage === "en"
+        ? `Question ${matchQuestionIndex + 1} of ${game.pairs.length}`
+        : `ข้อ ${matchQuestionIndex + 1} จาก ${game.pairs.length}`;
+      matchQuestionPrompt.textContent = localized(question.prompt);
+      matchAnswerOptions.replaceChildren();
+      matchExplanation.hidden = true;
+      matchExplanationText.textContent = "";
+      matchNext.disabled = true;
+      matchNext.textContent = currentLanguage === "en" ? "Choose an answer first" : "เลือกคำตอบก่อนนะ";
+
+      const distractors = Array.from(new Set(game.pairs
+        .filter((pair, index) => index !== matchQuestionIndex && pair.answer !== question.answer)
+        .map((pair) => pair.answer)));
+      if (distractors.length < 3) {
+        throw new Error(`Not enough unique answer options for topic: ${activeMatchTopic}`);
+      }
+
+      const answerType = getMatchAnswerType(question.answer);
+      const matchingDistractors = distractors.filter((answer) => getMatchAnswerType(answer) === answerType);
+      const otherDistractors = distractors.filter((answer) => getMatchAnswerType(answer) !== answerType);
+      shuffleMatchOptions(matchingDistractors);
+      shuffleMatchOptions(otherDistractors);
+      const choiceLabels = currentLanguage === "en" ? ["A", "B", "C", "D"] : ["ก", "ข", "ค", "ง"];
+      const options = [
+        { answer: question.answer, isCorrect: true },
+        ...matchingDistractors.concat(otherDistractors).slice(0, 3).map((answer) => ({ answer, isCorrect: false }))
+      ];
+      shuffleMatchOptions(options);
+      options.forEach(({ answer, isCorrect }, index) => {
+        const option = createMatchOption(`${choiceLabels[index]}. ${localized(answer)}`, isCorrect);
+        option.dataset.answer = answer;
+        option.dataset.choiceLabel = choiceLabels[index];
+        matchAnswerOptions.append(option);
+      });
+    }
+
+    function finishMatchingGame(game, shouldFocus = false) {
+      matchTopicScores.set(activeMatchTopic, matchedPairIds.size);
+      updateMatchTopicProgress();
+      matchQuestionPanel.hidden = true;
+      matchComplete.hidden = false;
+
+      const nextTopicKey = matchTopicOrder[matchTopicIndex + 1];
+      if (nextTopicKey) {
+        const nextGame = matchingGames[nextTopicKey];
+        matchCompleteTitle.textContent = currentLanguage === "en"
+          ? `${localized(game.title)} complete!`
+          : `ทำหัวข้อ${game.title}เสร็จแล้ว!`;
+        matchCompleteScore.textContent = currentLanguage === "en"
+          ? `Score: ${matchedPairIds.size} of ${game.pairs.length}`
+          : `คะแนนหัวข้อนี้ ${matchedPairIds.size} จาก ${game.pairs.length}`;
+        matchCompleteNext.hidden = false;
+        matchCompleteNext.textContent = currentLanguage === "en"
+          ? `Next up: ${localized(nextGame.title)}`
+          : `หัวข้อต่อไป: ${nextGame.title}`;
+        matchCompleteSummary.hidden = true;
+        setMatchStatus(
+          `ทำหัวข้อ${game.title}เสร็จแล้ว กำลังไปหัวข้อ${nextGame.title}`,
+          `Completed ${localized(game.title)}. Moving to ${localized(nextGame.title)}.`
+        );
+        if (nextMatchTopicTimer === null) {
+          nextMatchTopicTimer = setTimeout(() => {
+            nextMatchTopicTimer = null;
+            matchTopicIndex += 1;
+            startMatchingGame(nextTopicKey);
+            matchQuestionPrompt.focus();
+          }, 2200);
+        }
+      } else {
+        const totalCorrect = matchTopicOrder.reduce((total, topicKey) => total + matchTopicScores.get(topicKey), 0);
+        const totalPossible = matchTopicOrder.reduce((total, topicKey) => total + matchingGames[topicKey].pairs.length, 0);
+        const percentage = Math.round((totalCorrect / totalPossible) * 100);
+        const masteredAllTopics = totalCorrect === totalPossible;
+        const lowestScore = Math.min(...matchTopicOrder.map((topicKey) => matchTopicScores.get(topicKey)));
+        const weakestTopics = matchTopicOrder.filter((topicKey) => matchTopicScores.get(topicKey) === lowestScore);
+        const recommendedTopics = masteredAllTopics ? [matchTopicOrder[0]] : weakestTopics;
+        const recommendedGuide = matchStudyGuides[recommendedTopics[0]];
+        const weakestTopicNames = weakestTopics
+          .map((topicKey) => localized(matchingGames[topicKey].title))
+          .join(currentLanguage === "en" ? ", " : " และ ");
+
+        matchCompleteTitle.textContent = currentLanguage === "en"
+          ? `Great work, ${activePlayerName}! You completed all four topics.`
+          : `เก่งมาก ${activePlayerName}! ทำครบทั้ง 4 หัวข้อแล้ว`;
+        matchCompleteScore.textContent = currentLanguage === "en"
+          ? `Total score: ${totalCorrect} of ${totalPossible} (${percentage}%)`
+          : `คะแนนรวมทั้ง 4 หัวข้อ ${totalCorrect} จาก ${totalPossible} (${percentage}%)`;
+        matchCompleteNext.hidden = true;
+        matchCompleteSummary.hidden = false;
+        matchCompleteBreakdown.textContent = matchTopicOrder
+          .map((topicKey) => {
+            const topic = matchingGames[topicKey];
+            return `${localized(topic.title)}: ${matchTopicScores.get(topicKey)}/${topic.pairs.length}`;
+          })
+          .join(" · ");
+        matchCompleteRecommendation.textContent = currentLanguage === "en"
+          ? masteredAllTopics
+            ? `Perfect score across all topics! Keep building your skills with ${localized(recommendedGuide.title)}.`
+            : `Your lowest score${weakestTopics.length > 1 ? "s are" : " is"} in ${weakestTopicNames}; review ${localized(recommendedGuide.title)}.`
+          : masteredAllTopics
+            ? `ยอดเยี่ยม ได้คะแนนเต็มทุกหัวข้อ! ลองต่อยอดความเข้าใจด้วยการทบทวนเรื่อง${recommendedGuide.title}`
+            : `คะแนนน้อยที่สุดอยู่ที่${weakestTopicNames} แนะนำให้ทบทวนเรื่อง${recommendedGuide.title}`;
+        matchCompleteStudyLink.href = recommendedGuide.href;
+        matchCompleteStudyLink.textContent = currentLanguage === "en"
+          ? `Study ${localized(recommendedGuide.title)} →`
+          : `ไปอ่านเรื่อง${recommendedGuide.title} →`;
+        setMatchStatus(
+          `ทำครบทั้ง 4 หัวข้อแล้ว ได้คะแนนรวม ${totalCorrect} จาก ${totalPossible} คะแนน`,
+          `All four topics complete. Total score: ${totalCorrect} of ${totalPossible}.`
+        );
+      }
+
+      if (shouldFocus) matchCompleteTitle.focus();
+    }
+
+    function answerMatchingQuestion(selectedOption, isCorrect) {
+      if (matchAnswered) return;
+      matchAnswered = true;
+
+      const questionId = String(matchQuestionIndex);
+      const game = matchingGames[activeMatchTopic];
+      const question = game.pairs[matchQuestionIndex];
+      resolvedPairIds.add(questionId);
+      if (isCorrect) {
+        matchedPairIds.add(questionId);
+        selectedOption.classList.add("correct");
+        setMatchStatus("ถูกต้องเลย! ดูวิธีคิด แล้วค่อยไปข้อต่อไป", "Correct! Review the solution, then move on.");
+      } else {
+        selectedOption.classList.add("incorrect");
+        setMatchStatus("ยังไม่ใช่ข้อนี้นะ ลองดูวิธีคิด แล้วค่อยไปต่อ", "Not quite. Review the solution, then continue.");
+        const correctOption = matchAnswerOptions.querySelector('[data-is-correct="true"]');
+        correctOption.classList.add("correct");
+      }
+
+      Array.from(matchAnswerOptions.children).forEach((option) => {
+        option.disabled = true;
+      });
+      matchScore.textContent = currentLanguage === "en"
+        ? `Correct ${matchedPairIds.size} of ${game.pairs.length}`
+        : `ตอบถูก ${matchedPairIds.size} จาก ${game.pairs.length} ข้อ`;
+      matchProgress.setAttribute("aria-valuenow", String(resolvedPairIds.size));
+      matchProgressBar.style.width = `${(resolvedPairIds.size / game.pairs.length) * 100}%`;
+      matchExplanationText.textContent = localized(question.explanation);
+      matchExplanation.hidden = false;
+      matchNext.textContent = matchQuestionIndex === game.pairs.length - 1
+        ? (currentLanguage === "en" ? "See your results →" : "ดูผลกันเลย →")
+        : (currentLanguage === "en" ? "Next question →" : "ไปข้อต่อไป →");
+      matchNext.disabled = false;
+      matchNext.focus();
+    }
+
+    matchNext.addEventListener("click", () => {
+      if (!matchAnswered) return;
+      const game = matchingGames[activeMatchTopic];
+      if (matchQuestionIndex === game.pairs.length - 1) {
+        finishMatchingGame(game, true);
+        return;
+      }
+
+      matchQuestionIndex += 1;
+      renderMatchingQuestion(game);
+      matchQuestionPrompt.focus();
+    });
+
+    matchJoinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      activePlayerName = matchPlayerInput.value.trim();
+      if (!activePlayerName) {
+        matchJoinError.hidden = false;
+        matchPlayerInput.focus();
+        return;
+      }
+
+      matchJoinError.hidden = true;
+      matchPlayerName.textContent = activePlayerName;
+      matchJoin.hidden = true;
+      minigameShell.hidden = false;
+      startMatchingGame(matchTopicOrder[matchTopicIndex]);
+      const firstMatchOption = matchAnswerOptions.querySelector("button");
+      if (firstMatchOption) firstMatchOption.focus();
+    });
+    matchPlayerInput.addEventListener("input", () => {
+      if (matchPlayerInput.value.trim()) matchJoinError.hidden = true;
+    });
+
+    function selectTopic(topicKey) {
+      const topic = questionSets[topicKey];
+      if (!topic) {
+        throw new Error(`Unknown quiz topic: ${topicKey}`);
+      }
+
+      currentTopic = topicKey;
+      questionIndex = 0;
+      score = 0;
+      correctPositionCounts = Array(topic.questions[0].choices.length).fill(0);
+      previousCorrectPosition = -1;
+      quiz.hidden = false;
+      practiceCard.classList.remove("practice-card-empty");
+      quizResult.hidden = true;
+      quizActive.hidden = false;
+      practiceTitle.textContent = localized(topic.title);
+      practiceDescription.textContent = currentLanguage === "en"
+        ? `Try all 10 questions on ${localized(topic.title)}. Don't worry if you get one wrong; every question includes a solution.`
+        : `มาลองทำโจทย์เรื่อง${topic.title} ทั้ง 10 ข้อกัน ตอบผิดก็ไม่เป็นไร มีวิธีคิดให้ดูทุกข้อ`;
+      renderQuestion();
+    }
+
+    const homePageUrl = new URL(window.location.href);
+    homePageUrl.search = "";
+    homePageUrl.hash = "";
+    document.querySelector(".quiz-return").href = homePageUrl.href;
+
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    const requestedLesson = new URLSearchParams(window.location.search).get("lesson");
+    if (requestedLesson === "complex" || requestedTopic === "algebra") {
+      lessonSection.hidden = false;
+      practiceSection.hidden = true;
+      requestAnimationFrame(() => {
+        const lessonAnchor = document.getElementById(window.location.hash.slice(1));
+        (lessonAnchor || lessonSection).scrollIntoView({ behavior: "smooth" });
+      });
+    } else if (Object.prototype.hasOwnProperty.call(questionSets, requestedTopic)) {
+      selectTopic(requestedTopic);
+      if (window.location.hash === "#practice") {
+        requestAnimationFrame(() => practiceSection.scrollIntoView({ behavior: "smooth" }));
+      }
+    }
+
+    document.querySelector(".lesson-start-practice").addEventListener("click", () => {
+      practiceSection.hidden = false;
+      selectTopic("algebra");
+      practiceSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    const lessonContent = document.querySelector("#lesson-content");
+    const lessonContentToggle = document.querySelector(".lesson-content-toggle");
+    function setLessonContentHidden(hidden) {
+      lessonContent.hidden = hidden;
+      lessonContentToggle.setAttribute("aria-expanded", String(!hidden));
+      lessonContentToggle.textContent = localized(
+        hidden ? "แสดงเนื้อหาบทเรียน" : "ซ่อนเนื้อหาบทเรียน"
+      );
+    }
+
+    function revealLessonAnchor(hash) {
+      const lessonAnchor = document.getElementById(hash.slice(1));
+      if (!lessonAnchor || !lessonContent.contains(lessonAnchor)) return;
+
+      lessonSection.hidden = false;
+      setLessonContentHidden(false);
+      requestAnimationFrame(() => lessonAnchor.scrollIntoView({ behavior: "smooth" }));
+    }
+
+    window.addEventListener("hashchange", () => revealLessonAnchor(window.location.hash));
+    matchCompleteStudyLink.addEventListener("click", () => {
+      const destination = new URL(matchCompleteStudyLink.href);
+      if (destination.pathname === window.location.pathname
+        && destination.search === window.location.search
+        && destination.hash === window.location.hash) {
+        revealLessonAnchor(destination.hash);
+      }
+    });
+
+    lessonContentToggle.addEventListener("click", () => {
+      setLessonContentHidden(!lessonContent.hidden);
+    });
+
+    document.querySelector(".lesson-toc").addEventListener("click", (event) => {
+      if (event.target.closest("a")) setLessonContentHidden(false);
+    });
+
+    function renderQuestion() {
+      const topic = questionSets[currentTopic];
+      const questions = topic.questions;
+      const question = questions[questionIndex];
+      answered = false;
+      quizTopic.textContent = localized(topic.title);
+      quizCount.textContent = currentLanguage === "en"
+        ? `Question ${questionIndex + 1} of ${questions.length}`
+        : `ข้อ ${questionIndex + 1} จาก ${questions.length}`;
+      quizScore.textContent = currentLanguage === "en" ? `Score ${score}` : `คะแนน ${score}`;
+      quizProgress.setAttribute("aria-valuenow", String(questionIndex + 1));
+      quizProgressBar.style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
+      quizQuestion.textContent = localized(question.prompt);
+      quizOptions.replaceChildren();
+      quizFeedback.hidden = true;
+      quizFeedback.className = "quiz-feedback";
+      quizNext.hidden = true;
+
+      if (correctPositionCounts.length !== question.choices.length) {
+        correctPositionCounts = Array(question.choices.length).fill(0);
+        previousCorrectPosition = -1;
+      }
+
+      const minimumPositionCount = Math.min(...correctPositionCounts);
+      let availablePositions = correctPositionCounts
+        .map((count, index) => ({ count, index }))
+        .filter(({ count }) => count === minimumPositionCount)
+        .map(({ index }) => index);
+      if (availablePositions.length > 1 && previousCorrectPosition !== -1) {
+        const differentPositions = availablePositions.filter((index) => index !== previousCorrectPosition);
+        if (differentPositions.length) availablePositions = differentPositions;
+      }
+      currentCorrectPosition = availablePositions[Math.floor(Math.random() * availablePositions.length)];
+      correctPositionCounts[currentCorrectPosition] += 1;
+      previousCorrectPosition = currentCorrectPosition;
+
+      const choices = question.choices.map((choice, index) => ({ choice, index }));
+      const incorrectChoices = choices.filter(({ index }) => index !== question.answer);
+      for (let index = incorrectChoices.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [incorrectChoices[index], incorrectChoices[randomIndex]] = [incorrectChoices[randomIndex], incorrectChoices[index]];
+      }
+      const displayedChoices = Array(choices.length);
+      displayedChoices[currentCorrectPosition] = choices[question.answer];
+      let incorrectIndex = 0;
+      for (let index = 0; index < displayedChoices.length; index += 1) {
+        if (index !== currentCorrectPosition) {
+          displayedChoices[index] = incorrectChoices[incorrectIndex];
+          incorrectIndex += 1;
+        }
+      }
+
+      const choiceLabels = currentLanguage === "en" ? ["A", "B", "C", "D"] : ["ก", "ข", "ค", "ง"];
+      displayedChoices.forEach(({ choice }, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.dataset.choiceIndex = String(choices.findIndex(({ choice: original }) => original === choice));
+        button.textContent = `${choiceLabels[index] || index + 1}. ${localized(choice)}`;
+        button.addEventListener("click", () => answerQuestion(index));
+        quizOptions.append(button);
+      });
+    }
+
+    function answerQuestion(choiceIndex) {
+      if (answered) return;
+      answered = true;
+
+      const questions = questionSets[currentTopic].questions;
+      const question = questions[questionIndex];
+      const isCorrect = choiceIndex === currentCorrectPosition;
+      const selectedButton = quizOptions.children[choiceIndex];
+      const correctButton = quizOptions.children[currentCorrectPosition];
+
+      if (isCorrect) {
+        score += 1;
+        selectedButton.classList.add("correct");
+        quizFeedback.textContent = currentLanguage === "en"
+          ? `Correct! Here's how to solve it: ${localized(question.explanation)}`
+          : `เก่งมาก ตอบถูกแล้ว! ลองดูวิธีคิด: ${localized(question.explanation)}`;
+        quizFeedback.classList.add("correct");
+      } else {
+        selectedButton.classList.add("incorrect");
+        correctButton.classList.add("correct");
+        quizFeedback.textContent = currentLanguage === "en"
+          ? `Not quite. The correct answer is ${localized(question.choices[question.answer])}. Here's how to solve it: ${localized(question.explanation)}`
+          : `ข้อนี้ยังไม่ถูกนะ คำตอบคือ ${localized(question.choices[question.answer])} ลองดูวิธีคิด: ${localized(question.explanation)}`;
+        quizFeedback.classList.add("incorrect");
+      }
+
+      Array.from(quizOptions.children).forEach((button) => {
+        button.disabled = true;
+      });
+      quizScore.textContent = currentLanguage === "en" ? `Score ${score}` : `คะแนน ${score}`;
+      quizFeedback.hidden = false;
+      quizNext.hidden = false;
+      quizNext.textContent = questionIndex === questions.length - 1
+        ? (currentLanguage === "en" ? "See your score →" : "ดูคะแนนกัน →")
+        : (currentLanguage === "en" ? "Next question →" : "ไปข้อต่อไป →");
+      quizNext.focus();
+    }
+
+    quizNext.addEventListener("click", () => {
+      const topic = questionSets[currentTopic];
+      const questions = topic.questions;
+      if (questionIndex < questions.length - 1) {
+        questionIndex += 1;
+        renderQuestion();
+        quizQuestion.focus();
+        return;
+      }
+
+      quizActive.hidden = true;
+      quizResult.hidden = false;
+      quizResultTitle.textContent = currentLanguage === "en"
+        ? `You scored ${score} out of ${questions.length}`
+        : `ได้ ${score} จาก ${questions.length} คะแนน`;
+      quizResultCopy.textContent = currentLanguage === "en"
+        ? (score === questions.length
+          ? `Excellent! You got all 10 questions on ${localized(topic.title)} correct.`
+          : `You've completed all 10 questions on ${localized(topic.title)}. Review the solutions and try again anytime.`)
+        : (score === questions.length
+          ? `ยอดเยี่ยม! ตอบถูกครบทั้ง 10 ข้อในเรื่อง${topic.title}เลย`
+          : `ทำโจทย์เรื่อง${topic.title}ครบแล้ว ลองทบทวนวิธีคิด แล้วกลับมาลองใหม่ได้เสมอ`);
+      quizResult.querySelector(".quiz-restart").focus();
+    });
+
+    quizResult.querySelector(".quiz-restart").addEventListener("click", () => {
+      selectTopic(currentTopic);
+      quizQuestion.focus();
+    });
+
+    applyStaticTranslations();
+  </script>
+</body>
+</html>
